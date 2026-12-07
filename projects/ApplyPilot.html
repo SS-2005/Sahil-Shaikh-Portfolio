@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>ApplyPilot AI - Sahil Shaikh Portfolio</title>
+  <meta content="Detailed view of ApplyPilot AI - Autonomous, Browser-Driven, Human-Approved Job Application Platform" name="description">
+  <meta content="ApplyPilot AI, Autonomous AI Agents, LangGraph, FastAPI, Next.js, Playwright, Chrome DevTools Protocol, Ollama, Job Application Automation" name="keywords">
+
+  <!-- Favicons -->
+  <link href="../assets/img/favicon.png" rel="icon">
+  <link href="../assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="../assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="../assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="../assets/css/main.css" rel="stylesheet">
+  <link href="../assets/css/chatbot.css" rel="stylesheet">
+  
+  <style>
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    
+    .live-demo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 20px;
+      background-color: #28a745;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: background-color 0.3s;
+    }
+    
+    .live-demo-btn:hover {
+      background-color: #218838;
+      color: white;
+    }
+    
+    .tech-badge {
+      display: inline-block;
+      background: rgba(20, 157, 221, 0.1);
+      color: #149ddd;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin: 3px;
+      font-size: 0.85em;
+    }
+
+    .cyber-badge {
+      display: inline-block;
+      background: rgba(255, 193, 7, 0.15);
+      color: #ffc107;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin: 3px;
+      font-size: 0.85em;
+      font-weight: 600;
+    }
+  </style>
+  <script id="portfolio-theme-bootstrap">
+    (() => {
+      const savedTheme = localStorage.getItem('theme');
+      const theme = savedTheme === 'light' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.toggle('dark-mode', theme === 'dark');
+    })();
+  </script>
+</head>
+
+<body class="project-page">
+
+  <header id="header" class="header dark-background d-flex flex-column">
+    <i class="header-toggle d-xl-none bi bi-list"></i>
+
+    <!-- Dark Mode Toggle -->
+    <div class="dark-mode-toggle">
+      <input type="checkbox" id="darkModeToggle" class="toggle-checkbox">
+      <label for="darkModeToggle" class="toggle-label">
+        <i class="bi bi-moon"></i>
+        <i class="bi bi-sun"></i>
+        <span class="toggle-ball"></span>
+      </label>
+    </div>
+
+    <div class="profile-img">
+      <img src="../assets/img/my_img.jpg" alt="Sahil Shaikh - AI/ML Engineer" class="img-fluid rounded-circle">
+    </div>
+
+    <a href="../index.html" class="logo d-flex align-items-center justify-content-center">
+      <h1 class="sitename">Sahil Shaikh</h1>
+    </a>
+
+    <div class="social-links text-center">
+      <a href="https://github.com/SS-2005" class="github"><i class="bi bi-github"></i></a>
+      <a href="https://medium.com/@SS-2005" class="medium"><i class="bi bi-medium"></i></a>
+      <a href="https://leetcode.com/u/SS-2005/" class="code"><i class="bi bi-code-square"></i></a>
+      <a href="https://www.linkedin.com/in/sahilshaikh110205/" class="linkedin"><i class="bi bi-linkedin"></i></a>
+    </div>
+
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <li><a href="../index.html#hero"><i class="bi bi-house navicon"></i>Home</a></li>
+        <li><a href="../index.html#about"><i class="bi bi-person navicon"></i> About</a></li>
+        <li><a href="../index.html#resume"><i class="bi bi-file-earmark-text navicon"></i> Resume</a></li>
+        <li><a href="../projects.html"><i class="bi bi-images navicon"></i> Projects</a></li>
+        <li><a href="../index.html#achievements"><i class="bi bi-trophy navicon"></i> Achievements</a></li>
+        <li><a href="../index.html#services"><i class="bi bi-hdd-stack navicon"></i> Skills</a></li>
+        <li><a href="../service-details.html"><i class="bi bi-gear navicon"></i> Motivation/SOP</a></li>
+        <li><a href="../index.html#contact"><i class="bi bi-envelope navicon"></i> Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main">
+
+    <!-- Page Title -->
+    <div class="page-title dark-background">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1 class="mb-2 mb-lg-0">ApplyPilot AI: Autonomous Job Application Platform</h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../projects.html">Projects</a></li>
+            <li class="current">ApplyPilot AI</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Project Details Section -->
+    <section id="project-details" class="project-details section">
+      <div class="container" data-aos="fade-up">
+        <div class="row gy-4">
+          <div class="col-lg-6">
+            <div class="portfolio-info">
+              <div class="project-header">
+                <h3>Project Information</h3>
+                <a href="https://github.com/SS-2005/ApplyPilot-AI" target="_blank" class="github-link">
+                  <i class="bi bi-github"></i> View on GitHub
+                </a>
+              </div>
+              <ul>
+                <li><strong>Category</strong>: Autonomous AI Agents / Full-Stack Automation</li>
+                <li>
+                  <strong>Technologies</strong>: 
+                  <span class="tech-badge">Python 3.11+</span>
+                  <span class="tech-badge">FastAPI</span>
+                  <span class="tech-badge">LangGraph</span>
+                  <span class="tech-badge">Next.js</span>
+                  <span class="tech-badge">React</span>
+                  <span class="tech-badge">TypeScript</span>
+                  <span class="tech-badge">Playwright</span>
+                  <span class="tech-badge">Chrome CDP</span>
+                  <span class="tech-badge">PostgreSQL (pgvector)</span>
+                  <span class="tech-badge">Redis &amp; Celery</span>
+                  <span class="tech-badge">Ollama</span>
+                </li>
+                <li><strong>Project Date</strong>: December 2026</li>
+                <li><strong>Free-Only LLM Policy</strong>: <span class="cyber-badge">Ollama (Local), Gemini Free, OpenRouter :free, Groq Free</span></li>
+                <li><strong>Browser Automation</strong>: Live Chrome CDP (port 9222) &amp; Headed Playwright Chromium with On-Page HUD</li>
+                <li><strong>Security &amp; Governance</strong>: SHA-256 Packet-Hash Approval, Human Handoffs &amp; Tenant Isolation</li>
+              </ul>
+            </div>
+            <div class="portfolio-description">
+              <h2>ApplyPilot AI: Autonomous, Browser-Driven, Human-Approved Job Application Platform</h2>
+              <p>ApplyPilot AI is a privacy-first recruitment intelligence assistant that builds a traceable candidate knowledge base from multiple resumes, discovers and applies to jobs autonomously using your live Chrome window (via Chrome DevTools Protocol) or a real Playwright Chromium browser, evaluates match compatibility transparently without paid APIs, fills multi-step applications, and enforces packet-hash-bound approval and strict human handoffs whenever logins, CAPTCHAs, or unknown required answers appear.</p>
+              
+              <h3>Architecture Overview</h3>
+              <ul>
+                <li><strong>Frontend Dashboard (Next.js + React + Tailwind CSS)</strong>: Provides Overview Dashboard, Onboarding Chat (multi-resume PDF/DOCX/TXT upload &amp; conflict resolution), Knowledge Base editor with source-grounded evidence passages, Discover &amp; Apply workspace, Browser Activity timeline, and Settings.</li>
+                <li><strong>FastAPI Backend &amp; LangGraph Orchestration</strong>: Manages the unified Discover &amp; Apply state machine, semantic field mapping, SHA-256 approval gates (<code>ApprovalRecord</code>), and optional Gmail OAuth 2.0 triage.</li>
+                <li><strong>Browser Engine (Chrome CDP + Playwright)</strong>: Attaches to an active Google Chrome session (<code>127.0.0.1:9222</code>) or headed Playwright Chromium with an injected on-page HUD displaying live agent thoughts, highlighted actions, and Stop/Resume controls.</li>
+                <li><strong>Data &amp; Async Queue (PostgreSQL + pgvector, Redis, Celery)</strong>: Stores tenant-isolated candidate facts, resume versions, vector embeddings, and application records, with SQLite fallback for lightweight local development.</li>
+                <li><strong>Free-Only LLM Gateway</strong>: Enforces local Ollama inference by default alongside allowlisted free-tier providers (Gemini Free, OpenRouter <code>:free</code>, Groq Free), blocking paid fallbacks in code.</li>
+              </ul>
+              
+              <h3>Key Capabilities &amp; Features</h3>
+              <ul>
+                <li><strong>Unified Discover &amp; Apply Workflow</strong>: Supports <em>Mode 1 (Apply by Job URL)</em> for single-tab form filling and submission, and <em>Mode 2 (Search &amp; Apply Automatically)</em> querying Bing/DuckDuckGo and custom career URLs up to a target application count with configurable timer limits (<code>10</code>&ndash;<code>300s</code>).</li>
+                <li><strong>Interactive Knowledge Base Learning</strong>: Pauses cleanly when a portal asks for an unknown mandatory field, captures your input in Chrome or the UI, persists it back to the Knowledge Base so it never asks twice, and respects user-edited fields.</li>
+                <li><strong>Backend-Enforced Approval &amp; Anti-Bot Compliance</strong>: Application packets and outbound emails require SHA-256 packet-hash approval; any edit invalidates prior approval. CAPTCHAs, Cloudflare/Turnstile, MFA, and login walls trigger a human handoff pause rather than bypassing.</li>
+                <li><strong>Strict Tenant Isolation &amp; Privacy Consent</strong>: All database records, uploads, and browser profiles are scoped per user, with explicit External Inference Privacy Consent required before any off-device LLM call.</li>
+                <li><strong>Comprehensive Verification Suite</strong>: Validated by 24 automated tests across 7 modules covering resume parsing, SSRF blocking, approval-gate integrity, LangGraph workflows, and live Playwright E2E flows against a built-in Mock Career Portal.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="portfolio-details-slider swiper">
+              <div class="swiper-wrapper align-items-center">
+                <div class="swiper-slide">
+                  <img src="../assets/img/portfolio/ApplyPilot1.png" alt="ApplyPilot AI - Autonomous Job Application Platform Dashboard & Overview" class="img-fluid rounded shadow">
+                </div>
+                <div class="swiper-slide">
+                  <img src="../assets/img/portfolio/ApplyPilot2.jpg" alt="ApplyPilot AI - System Architecture Diagram" class="img-fluid rounded shadow">
+                </div>
+              </div>
+              <div class="swiper-pagination"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Video Demonstration Section -->
+    <section id="video-demo" class="video-demo section">
+      <div class="container" data-aos="fade-up">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="section-title">
+              <h2>Video Demonstration</h2>
+              <p>See the ApplyPilot AI system in action</p>
+            </div>
+          </div>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-lg-10">
+            <div class="video-container">
+              <video controls>
+                <source src="../videos/ApplyPilot.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+            <div class="video-description text-center mt-4">
+              <p>This demonstration shows the complete workflow of the ApplyPilot AI autonomous job application platform.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="footer position-relative">
+    <div class="container">
+      <div class="quote mt-2 text-center">
+        <p>"Turning data into insights, and insights into impact."</p>
+        <div class="credits mt-2">
+          Made with ❤️ using HTML, CSS, and JavaScript
+        </div>
+        <div class="copyright text-center">
+          <p>© <span>Copyright</span> <strong class="px-1 sitename">Sahil Shaikh</strong> <span>All Rights
+              Reserved</span></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i
+      class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/vendor/aos/aos.js"></script>
+  <script src="../assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="../assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="../assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="../assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="../assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="../assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="../assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File -->
+  <script src="../assets/js/main.js"></script>
+
+  <script>
+    // Initialize Swiper
+    document.addEventListener('DOMContentLoaded', function() {
+      new Swiper('.portfolio-details-slider', {
+        speed: 400,
+        loop: true,
+        autoplay: {
+          delay: 5000,
+          disableOnInteraction: false
+        },
+        pagination: {
+          el: '.swiper-pagination',
+          type: 'bullets',
+          clickable: true
+        }
+      });
+      
+      // Dark mode toggle persistence
+      const darkModeToggle = document.getElementById('darkModeToggle');
+      if (darkModeToggle) {
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme === 'dark') {
+          document.body.classList.add('dark-mode');
+          darkModeToggle.checked = true;
+        }
+        
+        darkModeToggle.addEventListener('change', function() {
+          if (this.checked) {
+            document.body.classList.add('dark-mode');
+            localStorage.setItem('theme', 'dark');
+          } else {
+            document.body.classList.remove('dark-mode');
+            localStorage.setItem('theme', 'light');
+          }
+        });
+      }
+    });
+  </script>
+
+  <!-- Portfolio AI Chatbot -->
+  <script src="../assets/js/chatbot.js"></script>
+</body>
+</html>
