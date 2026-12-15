@@ -133,7 +133,7 @@
       </div>
     </div>
 
-    <!-- Project Details Section -->
+        <!-- Project Details Section -->
     <section id="project-details" class="project-details section">
       <div class="container" data-aos="fade-up">
         <div class="row gy-4">
@@ -157,35 +157,6 @@
                 <li><strong>Dataset</strong>: OPA Dataset</li>
               </ul>
             </div>
-            <div class="portfolio-description">
-              <h2>Advanced Object Placement Model</h2>
-              <p>A computer vision and deep learning system trained on the 50,000+ image OPA dataset that predicts geometrically plausible locations and realistic lighting and shadow synthesis for compositing foreground objects into complex background scenes.</p>
-              
-              <h3>Technical Details</h3>
-              <ul>
-                <li>Image preprocessing and segmentation</li>
-                <li>Trained on OPA dataset with 50,000+ images</li>
-                <li>Shadow generation based on light source estimation</li>
-                <li>Multi-threaded CPU and GPU compatible implementation</li>
-              </ul>
-              
-              <h3>Key Features</h3>
-              <ul>
-                <li>Automatic object segmentation and extraction</li>
-                <li>Physics-based placement suggestions</li>
-                <li>Real-time preview of placement results</li>
-                <li>Batch processing for multiple objects</li>
-              </ul>
-              
-              <!--
-              <div class="mt-4">
-                <a href="#" class="live-demo-btn">
-                  <i class="bi bi-play-circle"></i> View Live Demo
-                </a>
-              </div>
-
-            -->
-            </div>
           </div>
           <div class="col-lg-6">
             <div class="portfolio-details-slider swiper">
@@ -198,6 +169,70 @@
                 </div>
               </div>
               <div class="swiper-pagination"></div>
+            </div>
+          </div>
+        </div>
+        <div class="case-study-wrapper">
+
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-compass" aria-hidden="true"></i> 1. Overview &amp; Problem Statement</h2>
+            <p>Advanced Object Placement Model (AOPM) is a computer vision and deep learning system for automated foreground-background image compositing.</p>
+<p>Naive copy-paste compositing produces unrealistic scale, placement, and lighting. AOPM predicts geometrically plausible locations and synthesizes realistic lighting and shadows for foreground objects in complex background scenes.</p>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-diagram-3" aria-hidden="true"></i> 2. Architecture &amp; Workflow</h2>
+            <div class="case-study-workflow">
+              <div class="workflow-step">
+                <span class="workflow-step-label">1. Object Segmentation &amp; Preprocessing</span>
+                <p>Extracts and preprocesses foreground object masks and background scene features using OpenCV.</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">2. Placement Prediction</span>
+                <p>Deep learning model trained on the OPA dataset predicts plausible spatial coordinates and scale.</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">3. Lighting &amp; Shadow Synthesis</span>
+                <p>Estimates scene illumination to generate consistent shadows and lighting harmony around the placed object.</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">4. Compositing &amp; Batch Output</span>
+                <p>Generates real-time placement previews and supports batch compositing across multiple objects.</p>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-layers" aria-hidden="true"></i> 3. Technology Stack</h2>
+            <ul class="case-study-list">
+              <li>Deep Learning &amp; Vision: Python, PyTorch, OpenCV.</li>
+              <li>Training Dataset: OPA (Object Placement Assessment) dataset with 50,000+ images.</li>
+              <li>Compute Support: Multi-threaded CPU and GPU compatible execution.</li>
+            </ul>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-cpu" aria-hidden="true"></i> 4. Implementation &amp; Key Engineering Decisions</h2>
+            <ul class="case-study-list">
+              <li>Trained on the 50,000+ image OPA dataset to learn geometric plausibility across diverse indoor and outdoor scenes.</li>
+              <li>Combines automated object segmentation with physics-informed shadow generation based on estimated light direction.</li>
+            </ul>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> 5. Evaluation, Results &amp; Measurable Outcomes</h2>
+            <div class="case-study-metrics">
+              <div class="metric-box">
+                <span class="metric-label">Training Dataset</span>
+                <span class="metric-value">50,000+ Images (OPA Dataset)</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Compute Targets</span>
+                <span class="metric-value">Multi-threaded CPU &amp; GPU</span>
+              </div>
+            </div>
+            <p>Trained and evaluated on the 50,000+ image OPA benchmark dataset for plausible placement and visual harmony.</p>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-link-45deg" aria-hidden="true"></i> Links &amp; Demonstration</h2>
+            <div class="case-study-links">
+              <a href="https://github.com/SS-2005/AOPM-AdvancedObjectPlacementModel" target="_blank" rel="noopener noreferrer" class="project-btn"><i class="bi bi-github"></i> GitHub Repository</a> <a href="#video-demo" class="project-btn outline"><i class="bi bi-play-circle"></i> Watch Video Demonstration</a>
             </div>
           </div>
         </div>

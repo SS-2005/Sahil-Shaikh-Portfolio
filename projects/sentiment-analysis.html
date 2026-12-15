@@ -144,11 +144,11 @@
       </div>
     </div>
 
-    <!-- Project Details Section -->
+        <!-- Project Details Section -->
     <section id="project-details" class="project-details section">
       <div class="container" data-aos="fade-up">
         <div class="row gy-4">
-          <div class="col-lg-6 order-lg-1 order-2">
+          <div class="col-lg-6">
             <div class="portfolio-info">
               <div class="project-header">
                 <h3>Project Information</h3>
@@ -170,34 +170,6 @@
                 <li><strong>Accuracy</strong>: <span class="accuracy-badge">89.2% on test set</span></li>
               </ul>
             </div>
-            <div class="portfolio-description">
-              <h2>Movie Review Sentiment Analysis</h2>
-              <p>A natural language processing sentiment classifier trained on 50,000 IMDB movie reviews utilizing TF-IDF vectorization, n-gram feature extraction, and Logistic Regression with fine-tuned hyperparameters to achieve 89.2% classification accuracy.</p>
-              
-              <h3>Technical Approach</h3>
-              <ul>
-                <li>Trained on 50,000 reviews dataset</li>
-                <li>Custom word embeddings trained on movie-specific corpus</li>
-                <li>Implemented using TF-IDF and Logistic Regression</li>
-                <li>Deployed as a Flask web application</li>
-              </ul>
-              
-              <h3>Key Features</h3>
-              <ul>
-                <li>Real-time sentiment prediction API</li>
-                <li>Interactive visualization of sentiment trends</li>
-                <li>Batch processing for large datasets</li>
-                <li>Model performance metrics dashboard</li>
-              </ul>
-              
-              <!--
-              <div class="mt-4">
-                <a href="#" class="live-demo-btn">
-                  <i class="bi bi-play-circle"></i> View Live Demo
-                </a>
-              </div>
-            -->
-            </div>
           </div>
           <div class="col-lg-6 order-lg-2 order-1">
             <div class="portfolio-details-slider swiper">
@@ -210,6 +182,64 @@
                 </div>
               </div>
               <div class="swiper-pagination"></div>
+            </div>
+          </div>
+        </div>
+        <div class="case-study-wrapper">
+
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-compass" aria-hidden="true"></i> 1. Overview &amp; Problem Statement</h2>
+            <p>Movie Review Sentiment Analysis is an NLP classifier trained on 50,000 IMDB movie reviews to classify review sentiment as positive or negative, served through a Flask web interface.</p>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-diagram-3" aria-hidden="true"></i> 2. Architecture &amp; Workflow</h2>
+            <div class="case-study-workflow">
+              <div class="workflow-step">
+                <span class="workflow-step-label">1. Text Vectorization</span>
+                <p>Applies TF-IDF vectorization and n-gram feature extraction to raw review text.</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">2. Classification</span>
+                <p>Fine-tuned Logistic Regression predicts positive or negative sentiment.</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">3. Web Serving</span>
+                <p>A Flask app accepts user review text and displays the predicted sentiment.</p>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-layers" aria-hidden="true"></i> 3. Technology Stack</h2>
+            <ul class="case-study-list">
+              <li>ML &amp; NLP: Python, Scikit-learn (TF-IDF, Logistic Regression), NumPy, Pandas.</li>
+              <li>Web Framework: Flask.</li>
+              <li>Dataset: 50,000 IMDB Movie Reviews.</li>
+            </ul>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-cpu" aria-hidden="true"></i> 4. Implementation &amp; Key Engineering Decisions</h2>
+            <ul class="case-study-list">
+              <li>Combines n-gram TF-IDF features with hyperparameter-tuned Logistic Regression for fast, interpretable text classification.</li>
+            </ul>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> 5. Evaluation, Results &amp; Measurable Outcomes</h2>
+            <div class="case-study-metrics">
+              <div class="metric-box">
+                <span class="metric-label">Test Accuracy</span>
+                <span class="metric-value">89.2%</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Dataset Size</span>
+                <span class="metric-value">50,000 IMDB Reviews</span>
+              </div>
+            </div>
+            <p>Achieved 89.2% accuracy on the test set across the 50,000-review IMDB dataset.</p>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-link-45deg" aria-hidden="true"></i> Links &amp; Demonstration</h2>
+            <div class="case-study-links">
+              <a href="https://github.com/SS-2005/Review_Sentiment_Analysis" target="_blank" rel="noopener noreferrer" class="project-btn"><i class="bi bi-github"></i> GitHub Repository</a> <a href="#video-demo" class="project-btn outline"><i class="bi bi-play-circle"></i> Watch Video Demonstration</a>
             </div>
           </div>
         </div>

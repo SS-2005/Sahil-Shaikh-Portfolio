@@ -133,7 +133,7 @@
       </div>
     </div>
 
-    <!-- Project Details Section -->
+        <!-- Project Details Section -->
     <section id="project-details" class="project-details section">
       <div class="container" data-aos="fade-up">
         <div class="row gy-4">
@@ -167,31 +167,6 @@
                 <li><strong>Latency</strong>: near-real time</li>
               </ul>
             </div>
-            <div class="portfolio-description">
-<h2>3D AI Avatar System</h2>
-<p>An ultra-lightweight, real-time 3D talking avatar for the web with viseme-based lip sync and text-to-speech (TTS) designed for near-zero latency.</p>
-<br><br>
-<p> NOTE : "The deployed link is hosted on netlify so the platform can cause overhead that can majorly affect latency and can have cold start, its recommended to locally clone and run the project for the best experience."</p>
-<br>
-<h3>Technical Details</h3>
-<ul>
-  <li>Three.js-powered 3D rendering + animation engine (via <code>avatar.js</code>)</li>
-  <li>Viseme-based lip sync system supporting 40+ phonemes for natural mouth movement</li>
-  <li>Web Speech API integration for TTS + voice selection</li>
-  <li>3D face model (<code>facecap.glb</code>) with 52 ARKit-style morph targets, optimized for web performance</li>
-</ul>
-
-<h3>Key Features</h3>
-<ul>
-  <li>Realtime speaking avatar from typed text (“Type Text and click speak” workflow)</li>
-  <li>Natural idle animations (breathing, blinking) + expressive speaking motions</li>
-  <li>Clean, responsive UI in <code>index.html</code> (status indicator, controls, voice dropdown)</li>
-  <li>Simple local run options: <code>start.bat</code> or <code>python -m http.server 8000</code> (open <code>http://localhost:8000</code>)</li>
-</ul>
-
-              
-
-            </div>
           </div>
           <div class="col-lg-6">
             <div class="portfolio-details-slider swiper">
@@ -204,6 +179,63 @@
                 </div>
               </div>
               <div class="swiper-pagination"></div>
+            </div>
+          </div>
+        </div>
+        <div class="case-study-wrapper">
+
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-compass" aria-hidden="true"></i> 1. Overview &amp; Problem Statement</h2>
+            <p>3D AI Avatar is an ultra-lightweight, real-time 3D talking avatar for the web featuring viseme-based lip synchronization and browser-native text-to-speech (TTS) designed for near-zero latency.</p>
+<p>It addresses the heavy compute and network overhead of server-rendered neural avatars by executing 3D rendering, morph-target animation, and speech synthesis directly in the browser.</p>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-diagram-3" aria-hidden="true"></i> 2. Architecture &amp; Workflow</h2>
+            <div class="case-study-workflow">
+              <div class="workflow-step">
+                <span class="workflow-step-label">1. Text Input &amp; Voice Selection</span>
+                <p>Users enter text in the web UI and select a browser speech voice.</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">2. Speech Synthesis</span>
+                <p>The Web Speech API synthesizes spoken audio in real time without external TTS API calls.</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">3. Viseme Mapping</span>
+                <p>Phonemes (40+ supported) are mapped to 52 ARKit-style facial morph targets on the facecap.glb 3D model.</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">4. Real-Time 3D Rendering</span>
+                <p>Three.js (avatar.js) blends speaking lip-sync motions with natural idle animations such as breathing and blinking.</p>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-layers" aria-hidden="true"></i> 3. Technology Stack</h2>
+            <ul class="case-study-list">
+              <li>3D Engine &amp; Model: Three.js (avatar.js) rendering facecap.glb with 52 ARKit-style morph targets.</li>
+              <li>Speech &amp; Lip Sync: Web Speech API for TTS and a 40+ phoneme viseme-based lip-sync system.</li>
+              <li>Frontend: HTML5, CSS3, Vanilla JavaScript (index.html), runnable locally via start.bat or python -m http.server 8000.</li>
+            </ul>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-cpu" aria-hidden="true"></i> 4. Implementation &amp; Key Engineering Decisions</h2>
+            <ul class="case-study-list">
+              <li>Client-Side Execution: Moves rendering and speech synthesis to the browser to achieve near-real-time responsiveness without backend GPU inference.</li>
+              <li>Idle &amp; Expressive Blending: Combines viseme-driven mouth articulation with continuous idle blinking and breathing animations.</li>
+            </ul>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> 6. Limitations &amp; Future Improvements</h2>
+            <ul class="case-study-list">
+              <li>The live Netlify deployment can experience platform cold-start or hosting overhead that affects latency; cloning and running locally is recommended for the best experience.</li>
+              <li>Voice quality and phoneme timing depend on the host browser&#x27;s Web Speech API implementation.</li>
+            </ul>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-link-45deg" aria-hidden="true"></i> Links &amp; Demonstration</h2>
+            <div class="case-study-links">
+              <a href="https://github.com/SS-2005/3D-AI-Avatar-System" target="_blank" rel="noopener noreferrer" class="project-btn"><i class="bi bi-github"></i> GitHub Repository</a> <a href="https://ss-2005.github.io/3D-AI-Avatar-System/" target="_blank" rel="noopener noreferrer" class="project-btn outline"><i class="bi bi-box-arrow-up-right"></i> View Live Demo</a>
             </div>
           </div>
         </div>

@@ -133,7 +133,7 @@
       </div>
     </div>
 
-    <!-- Project Details Section -->
+        <!-- Project Details Section -->
     <section id="project-details" class="project-details section">
       <div class="container" data-aos="fade-up">
         <div class="row gy-4">
@@ -162,29 +162,6 @@
                 <li><strong>Rendering Engine</strong>: Manim & FFmpeg</li>
               </ul>
             </div>
-            <div class="portfolio-description">
-              <h2>Video Synthesis System</h2>
-              <p>An automated AI pipeline that transforms topic prompts into comprehensive educational video presentations with generated narration and animated visuals.</p>
-              
-                <h3>Technical Details</h3>
-                <ul>
-                <li>Modular pipeline separating script generation, rendering, and audio merging</li>
-                <li>Local high-performance LLM (Ollama suggested) ensuring offline text generation</li>
-                <li>Manim for deterministic, precise animated explainer visuals</li>
-                <li>FFmpeg for robust media processing and final export handling</li>
-                </ul>
-
-                <h3>Key Features</h3>
-                <ul>
-                <li>Automated topic-to-video workflow from text generation to final multimedia output</li>
-                <li>Voiceover synthesis integrated with scene timing adjustments (Not-Precise)</li>
-                <li>Reusable video blueprint JSON making programmatic edits easy</li>
-                <li>Defense against high paid API dependency</li>
-                </ul>
-
-              
-
-            </div>
           </div>
           <div class="col-lg-6">
             <div class="portfolio-details-slider swiper">
@@ -200,6 +177,60 @@
                 </div>
               </div>
               <div class="swiper-pagination"></div>
+            </div>
+          </div>
+        </div>
+        <div class="case-study-wrapper">
+
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-compass" aria-hidden="true"></i> 1. Overview &amp; Problem Statement</h2>
+            <p>Video Synthesis System is an automated AI pipeline that transforms topic prompts into complete educational explainer videos with generated scripts, mathematical/visual animations, and voiceover narration.</p>
+<p>It eliminates manual video editing and paid video-generation API dependencies by orchestrating local LLMs, programmatic animation rendering, and media merging.</p>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-diagram-3" aria-hidden="true"></i> 2. Architecture &amp; Workflow</h2>
+            <div class="case-study-workflow">
+              <div class="workflow-step">
+                <span class="workflow-step-label">1. Script &amp; Blueprint Generation</span>
+                <p>A local Ollama LLM generates structured educational scripts and a reusable JSON video blueprint from a topic prompt.</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">2. Visual Scene Rendering</span>
+                <p>Manim renders deterministic, programmatic explainer animations from the generated scene specifications.</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">3. Voiceover &amp; Media Merging</span>
+                <p>Synthesized narration is merged with rendered Manim scenes using FFmpeg into a final MP4 presentation.</p>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-layers" aria-hidden="true"></i> 3. Technology Stack</h2>
+            <ul class="case-study-list">
+              <li>Orchestration: Python.</li>
+              <li>Script Generation: Ollama (Local LLM) outputting reusable JSON video blueprints.</li>
+              <li>Animation &amp; Media: Manim rendering engine and FFmpeg for audio-video merging and export.</li>
+            </ul>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-cpu" aria-hidden="true"></i> 4. Implementation &amp; Key Engineering Decisions</h2>
+            <ul class="case-study-list">
+              <li>Modular Pipeline: Separates script/blueprint generation, Manim scene rendering, and FFmpeg audio merging so stages can be edited independently.</li>
+              <li>Reusable JSON Blueprint: Stores scene structure in JSON for programmatic edits without regenerating scripts.</li>
+              <li>Offline-First Generation: Relies on local Ollama models rather than paid cloud video/text APIs.</li>
+            </ul>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> 6. Limitations &amp; Future Improvements</h2>
+            <ul class="case-study-list">
+              <li>Voiceover synthesis with scene timing adjustments is noted as not yet frame-precise.</li>
+              <li>Rendering speed depends on local Manim scene complexity and CPU/GPU resources.</li>
+            </ul>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-link-45deg" aria-hidden="true"></i> Links &amp; Demonstration</h2>
+            <div class="case-study-links">
+              <a href="https://github.com/SS-2005/Video_Synthesis_System" target="_blank" rel="noopener noreferrer" class="project-btn"><i class="bi bi-github"></i> GitHub Repository</a> <a href="#video-demo" class="project-btn outline"><i class="bi bi-play-circle"></i> Watch Video Demonstration</a>
             </div>
           </div>
         </div>

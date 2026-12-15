@@ -133,7 +133,7 @@
       </div>
     </div>
 
-    <!-- Project Details Section -->
+        <!-- Project Details Section -->
     <section id="project-details" class="project-details section">
       <div class="container" data-aos="fade-up">
         <div class="row gy-4">
@@ -156,34 +156,6 @@
                 <li><strong>Project Year</strong>: 2025</li>
               </ul>
             </div>
-            <div class="portfolio-description">
-              <h2>Debate System</h2>
-              <p>An advanced multi-agent AI debate system that conducts structured debates between autonomous AI agents and objectively evaluates the winner.</p>
-              
-<h3>Technical Approach</h3>
-<ul>
-  <li>Implements a structured multi-agent debate system using LangGraph to enforce strict turn-based execution.</li>
-  <li>Uses GPT-2 Large for controlled argument generation with role-specific prompt templates.</li>
-  <li>Employs Sentence-BERT for semantic validation of generated arguments to ensure relevance and coherence.</li>
-  <li>Maintains debate context and state using structured JSON-based memory after every turn.</li>
-  <li>Includes a fallback response mechanism to guarantee debate continuity if generation fails quality checks.</li>
-  <li>Applies deterministic execution via seed control for reproducible debate outcomes.</li>
-  <li>Integrates a programmatic judge module that evaluates arguments based on relevance, depth, and consistency.</li>
-</ul>
-
-<h3>Key Features</h3>
-<ul>
-  <li>Two-agent debate simulation with strict alternation between supporting and opposing roles.</li>
-  <li>Semantic quality control pipeline to filter off-topic, repetitive, or low-quality responses.</li>
-  <li>Automatic fallback argument injection to prevent debate breakdowns.</li>
-  <li>Impartial winner determination using multi-factor evaluation logic.</li>
-  <li>Complete debate logging with timestamps and structured JSON transcripts.</li>
-  <li>DAG-based visualization of debate flow for inspection and debugging.</li>
-  <li>Fully local execution using open-source models with zero API dependency.</li>
-</ul>
-       
-
-            </div>
           </div>
           <div class="col-lg-6">
             <div class="portfolio-details-slider swiper">
@@ -193,6 +165,75 @@
                 </div>
               </div>
               <div class="swiper-pagination"></div>
+            </div>
+          </div>
+        </div>
+        <div class="case-study-wrapper">
+
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-compass" aria-hidden="true"></i> 1. Overview &amp; Problem Statement</h2>
+            <p>Debate System is a multi-agent AI argumentation platform that conducts structured, turn-based debates between autonomous AI agents and objectively evaluates the winner.</p>
+<p>Unconstrained LLM dialogues often drift off-topic, repeat points, or break turn order. This system enforces strict state transitions, semantic quality checks, and impartial multi-factor judging.</p>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-diagram-3" aria-hidden="true"></i> 2. Architecture &amp; Workflow</h2>
+            <div class="case-study-workflow">
+              <div class="workflow-step">
+                <span class="workflow-step-label">1. Turn-Based Graph Orchestration</span>
+                <p>LangGraph enforces strict alternation between supporting and opposing agents while persisting debate state in structured JSON memory.</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">2. Role-Prompted Generation</span>
+                <p>GPT-2 Large / GPT-3.5 generates role-specific arguments with deterministic seed control for reproducible runs.</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">3. Semantic Quality Gate</span>
+                <p>Sentence-BERT validates relevance and coherence, alongside length checks (8–120 words) and gibberish checks (&lt;10% special characters); a fallback mechanism prevents breakdowns.</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">4. Programmatic Judge</span>
+                <p>An impartial judge module scores the full transcript on relevance, depth, and consistency to determine the winner.</p>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-layers" aria-hidden="true"></i> 3. Technology Stack</h2>
+            <ul class="case-study-list">
+              <li>Orchestration &amp; State: Python, LangGraph, structured JSON memory.</li>
+              <li>Language &amp; Embedding Models: GPT-2 Large / GPT-3.5 for generation, Sentence-BERT for semantic validation.</li>
+              <li>Quality &amp; Evaluation: Deterministic seed control, length/gibberish filters, fallback injection, programmatic judge.</li>
+            </ul>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-cpu" aria-hidden="true"></i> 4. Implementation &amp; Key Engineering Decisions</h2>
+            <ul class="case-study-list">
+              <li>Semantic Quality Control Pipeline: Filters off-topic, repetitive, or malformed responses (8–120 word bounds, &lt;10% special characters) before committing turns.</li>
+              <li>Fallback Continuity: Automatically injects fallback arguments if generation fails quality gates so debates never stall.</li>
+              <li>Reproducible Execution: Seed control ensures debate outcomes can be replayed deterministically.</li>
+            </ul>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> 5. Evaluation, Results &amp; Measurable Outcomes</h2>
+            <div class="case-study-metrics">
+              <div class="metric-box">
+                <span class="metric-label">Length Guardrail</span>
+                <span class="metric-value">8–120 Words per Turn</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Gibberish Guardrail</span>
+                <span class="metric-value">&lt;10% Special Characters</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Execution Mode</span>
+                <span class="metric-value">Deterministic Seed Control</span>
+              </div>
+            </div>
+            <p>Multi-factor programmatic judge evaluates completed debates across relevance, depth, and argument consistency.</p>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-link-45deg" aria-hidden="true"></i> Links &amp; Demonstration</h2>
+            <div class="case-study-links">
+              <a href="https://github.com/SS-2005/Debate_Stimulator" target="_blank" rel="noopener noreferrer" class="project-btn"><i class="bi bi-github"></i> GitHub Repository</a> <a href="#video-demo" class="project-btn outline"><i class="bi bi-play-circle"></i> Watch Video Demonstration</a>
             </div>
           </div>
         </div>

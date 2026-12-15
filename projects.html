@@ -98,508 +98,62 @@
 
     <!-- Projects Section -->
     <section id="projects" class="projects section">
-      <div class="container" data-aos="fade-up">
-        
-        <!-- Project Filters -->
-        <div class="project-filters">
-        <button data-filter="*" class="active">All</button>
-        <button data-filter=".filter-dl">Deep Learning</button>
-        <button data-filter=".filter-ai">Gen AI</button>
-        <button data-filter=".filter-ml">Machine Learning</button>
-        <button data-filter=".filter-web">Web Development</button>
-        <button data-filter=".filter-cyber">Cyber-Security</button>
-        <button data-filter=".filter-pe">Prompt Engineering</button>
-        <button data-filter=".filter-bc">Blockchain / Web3</button>
+      <div class="container">
+
+        <!-- Featured Projects Section -->
+        <div id="featured-projects" class="featured-projects-section">
+          <div class="projects-section-header">
+            <div>
+              <span class="projects-section-eyebrow">Highlighted Engineering Work</span>
+              <h2>Featured Projects</h2>
+              <p class="projects-section-subtitle">
+                End-to-end AI systems, multi-agent platforms, computer vision pipelines, and decentralized applications.
+              </p>
+            </div>
+          </div>
+          <div class="row g-4" id="featured-projects-container"></div>
         </div>
 
-        <div class="row" id="projects-container">
-          <!-- Deep Learning Projects -->
-          <div class="col-lg-4 col-md-6 project-item filter-dl">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/face-recognition.jpg" alt="Face Detection and Recognition System Preview">
-              </div>
-              <div class="project-info">
-                <h3>Face Recognition</h3>
-                <p>Real-time computer vision system combining OpenCV detection and FaceNet embeddings for identity matching.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/face-recognition.html" class="project-btn">View Details</a>
-                
-              </div>
+        <hr class="projects-section-divider">
+
+        <!-- All Projects Catalogue Section -->
+        <div id="all-projects" class="all-projects-section">
+          <div class="projects-section-header">
+            <div>
+              <span class="projects-section-eyebrow">Complete Catalogue</span>
+              <h2>All Projects</h2>
+              <p class="projects-section-subtitle">
+                Browse the full archive across Deep Learning, Generative AI, Machine Learning, Web Development, Cybersecurity, Prompt Engineering, and Blockchain/Web3.
+              </p>
             </div>
           </div>
 
-          <div class="col-lg-4 col-md-6 project-item filter-dl">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/handscript.jpg" alt="HandScript Handwriting Pattern Analysis Model">
-              </div>
-              <div class="project-info">
-                <h3>HandScript</h3>
-                <p>Deep learning handwriting recognition model analyzing and mimicking unique individual cursive styles.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/handscript.html" class="project-btn">View Details</a>
-              </div>
-            </div>
+          <!-- Project Filters -->
+          <div class="project-filters" role="tablist" aria-label="Filter projects by domain">
+            <button type="button" data-filter="all" class="active" aria-pressed="true">All</button>
+            <button type="button" data-filter="dl" aria-pressed="false">Deep Learning</button>
+            <button type="button" data-filter="ai" aria-pressed="false">Gen AI</button>
+            <button type="button" data-filter="ml" aria-pressed="false">Machine Learning</button>
+            <button type="button" data-filter="web" aria-pressed="false">Web Development</button>
+            <button type="button" data-filter="cyber" aria-pressed="false">Cybersecurity</button>
+            <button type="button" data-filter="pe" aria-pressed="false">Prompt Engineering</button>
+            <button type="button" data-filter="bc" aria-pressed="false">Blockchain / Web3</button>
           </div>
 
-
-          <div class="col-lg-4 col-md-6 project-item filter-dl">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/dog-vision.jpg" alt="Dog Breed Identification">
-              </div>
-              <div class="project-info">
-                <h3>Dog Breed Identification</h3>
-                <p>Deep Learning model identifying 120 dog breeds with high accuracy using transfer learning techniques.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/dog-breed-identification.html" class="project-btn">View Details</a>
-                <a href="https://dog-breed-identification-dbi-fr7x.onrender.com/" class="project-btn outline">View Live</a>
-          
-              </div>
-            </div>
+          <div class="projects-toolbar">
+            <p class="projects-count" id="projects-count"></p>
           </div>
 
-          <!-- Gen AI Projects -->
+          <div class="row g-4" id="projects-container"></div>
 
-          <div class="col-lg-4 col-md-6 project-item filter-ai filter-web">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/ApplyPilot1.png" alt="ApplyPilot AI - Autonomous, Browser-Driven, Human-Approved Job Application Platform">
-              </div>
-              <div class="project-info">
-                <h3>ApplyPilot AI</h3>
-                <p>Autonomous, browser-driven, human-approved job application platform with LangGraph, Chrome CDP/Playwright, and free-only local LLMs.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/ApplyPilot.html" class="project-btn">View Details</a>
-                <a href="https://github.com/SS-2005/ApplyPilot-AI" target="_blank" class="project-btn outline">GitHub</a>
-              </div>
-            </div>
+          <div class="projects-empty-state d-none" id="projects-empty-state" role="status">
+            <i class="bi bi-folder2-open" aria-hidden="true"></i>
+            <h3>No projects match this filter</h3>
+            <p>There are currently no projects listed under this domain filter.</p>
+            <button type="button" class="project-btn" id="reset-project-filters">Show All Projects</button>
           </div>
-
-          <div class="col-lg-4 col-md-6 project-item filter-ai">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/3d-ai-avatar.jpg" alt="3D AI Avatar - Real-time Speaking Avatar with Lip Sync">
-              </div>
-              <div class="project-info">
-                <h3>3D AI Avatar</h3>
-                <p>Ultra-lightweight real-time 3D talking avatar for the web with viseme-based lip sync and low-latency speech synthesis.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/3d-ai-avatar.html" class="project-btn">View Details</a>
-                <a href="https://ss-2005.github.io/3D-AI-Avatar-System/" class="project-btn outline">View Live</a>
-          
-              </div>
-            </div>
-          </div>
-
-
-
-        
-          <div class="col-lg-4 col-md-6 project-item filter-ai">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/object-placement.jpg" alt="Object Placement System">
-              </div>
-              <div class="project-info">
-                <h3>Object Placement System</h3>
-                <p>AI system for automatic object placement with realistic positioning and lighting effects.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/object-placement.html" class="project-btn">View Details</a>
-              </div>
-            </div>
-          </div>
-
-
-          <div class="col-lg-4 col-md-6 project-item filter-ai">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/VSS.jpg" alt="Video Synthesis System - Automated Video Generation Pipeline">
-              </div>
-              <div class="project-info">
-                <h3>Video Synthesis System</h3>
-                <p>Automated AI pipeline that synthesizes educational video presentations with narration and visuals from topic prompts.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/VSS.html" class="project-btn">View Details</a>
-              </div>
-            </div>
-          </div>
-
-
-          <div class="col-lg-4 col-md-6 project-item filter-ai">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/AI_Avatar.jpg" alt="AI Avatar Prototype - Real-Time Audio-to-Animation System">
-              </div>
-              <div class="project-info">
-                <h3>AI Avatar Proto-type System</h3>
-                <p>Neural avatar system that processes voice audio to generate synchronized talking animated characters in real time.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/AI_Avatar.html" class="project-btn">View Details</a>
-              </div>
-            </div>
-          </div>
-
-
-          <div class="col-lg-4 col-md-6 project-item filter-ai filter-pe">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/RAG.jpg" alt="RAG System">
-              </div>
-              <div class="project-info">
-                <h3>RAG System</h3>
-                <p>Intelligent customer support assistant utilizing ChromaDB vector search and LangChain to interpret return policies.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/RAG.html" class="project-btn">View Details</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 project-item filter-ai filter-pe">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/llm-rag1.jpg" alt="Local Document RAG Assistant - Document QA System">
-              </div>
-              <div class="project-info">
-                <h3>Local Document RAG Assistant</h3>
-                <p>Privacy-preserving document QA assistant using FastAPI, TF-IDF bi-gram retrieval, and local LLMs (Ollama / LM Studio).</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/LLM-Rag.html" class="project-btn">View Details</a>
-                <a href="https://github.com/SS-2005/RAG" target="_blank" class="project-btn outline">GitHub</a>
-              </div>
-            </div>
-          </div>
-
-
-          <div class="col-lg-4 col-md-6 project-item filter-ai">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/timetable.jpg" alt="Advanced Timetable Creator">
-              </div>
-              <div class="project-info">
-                <h3>Advanced Timetable Creator</h3>
-                <p>AI-powered academic scheduling system that generates conflict-free timetables.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/timetable-creator.html" class="project-btn">View Details</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 project-item filter-ai">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/chatbot.jpg" alt="ChatBot">
-              </div>
-              <div class="project-info">
-                <h3>ChatBot</h3>
-                <p>Digital navigation assistant providing helpful guidance and answering user queries.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/chatbot.html" class="project-btn">View Details</a>
-                <a href="https://ss-2005.github.io/ChatBot/" class="project-btn outline">View Live</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 project-item filter-ai">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/ai-commentor.jpg" alt="AI Commentor">
-              </div>
-              <div class="project-info">
-                <h3>AI Commentor</h3>
-                <p>LinkedIn post engagement assistant that generates context-aware comments.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/ai-commentor.html" class="project-btn">View Details</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Machine Learning Projects -->
-          <div class="col-lg-4 col-md-6 project-item filter-ml">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/sentiment-analysis.jpg" alt="Sentiment Analysis">
-              </div>
-              <div class="project-info">
-                <h3>Movie Review Sentiment</h3>
-                <p>ML model classifying movie reviews as positive or negative with high accuracy.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/sentiment-analysis.html" class="project-btn">View Details</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 project-item filter-ml">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/heart-disease.jpg" alt="Heart Disease Predictor">
-              </div>
-              <div class="project-info">
-                <h3>Heart Disease Predictor</h3>
-                <p>ML model predicting heart disease risk based on medical attributes and lifestyle factors.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/heart-disease-predictor.html" class="project-btn">View Details</a>
-              </div>
-            </div>
-          </div>
-
-
-
-          <div class="col-lg-4 col-md-6 project-item filter-ml">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/med-img.jpg" alt="Med-Img">
-              </div>
-              <div class="project-info">
-                <h3>Med-Img</h3>
-                <p>Medical image identification system for security classification.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/med-img.html" class="project-btn">View Details</a>
-              </div>
-            </div>
-          </div>
-
-
-
-
-          <div class="col-lg-4 col-md-6 project-item filter-ml">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/customer-analytics.jpg" alt="Customer Churn Analysis">
-              </div>
-              <div class="project-info">
-                <h3>Customer Churn Analysis</h3>
-                <p>Predictive model for customer retention and churn prevention.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/customer-churn.html" class="project-btn">View Details</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 project-item filter-ml">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/neuro-nutrigenomics.jpg" alt="Advanced NeuroNutrigenomics AI">
-              </div>
-              <div class="project-info">
-                <h3>NeuroWell Predict</h3>
-                <p>Mental health assessment using genetic data and predictive modeling.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/neurowell-predict.html" class="project-btn">View Details</a>
-                <a href="https://advanced-neuronutrigenomics-ai.onrender.com/" class="project-btn outline">View Live</a>
-          
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 project-item filter-ml">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/future-price.jpg" alt="Future Price Detector">
-              </div>
-              <div class="project-info">
-                <h3>Future Price Detector</h3>
-                <p>Bulldozer price prediction model using regression techniques.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/future-price-detector.html" class="project-btn">View Details</a>
-              </div>
-            </div>
-          </div>
-
-
-          <div class="col-lg-4 col-md-6 project-item filter-ml">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/student-performance.jpg" alt="Student Performance Predictor">
-              </div>
-              <div class="project-info">
-                <h3>Student Performance Predictor</h3>
-                <p>Academic outcome forecasting based on various student factors.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/student-performance.html" class="project-btn">View Details</a>
-              </div>
-            </div>
-          </div>
-
-
-
-          <div class="col-lg-4 col-md-6 project-item filter-ml">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/FakeReview.jpg" alt="Fake Review Predictor">
-              </div>
-              <div class="project-info">
-                <h3>Fake Review Predictor</h3>
-                <p>Supervised PyTorch neural network classifying customer reviews as genuine or fraudulent with high precision.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/FakeReview.html" class="project-btn">View Details</a>
-              </div>
-            </div>
-          </div>
-
-
-
-          <div class="col-lg-4 col-md-6 project-item filter-ml">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/calories-burnt.jpg" alt="Calories Burnt Predictor">
-              </div>
-              <div class="project-info">
-                <h3>Calories Burnt Predictor</h3>
-                <p>Exercise-to-calorie regression model for fitness tracking.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/calories-predictor.html" class="project-btn">View Details</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Web Development Projects -->
-          <div class="col-lg-4 col-md-6 project-item filter-web">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/PW.jpg" alt="Pet Friendly City">
-              </div>
-              <div class="project-info">
-                <h3>Pet Friendly City</h3>
-                <p>Web platform for pet-friendly urban planning and community engagement.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/pet-friendly-city.html" class="project-btn">View Details</a>
-                <a href="https://ss-2005.github.io/Pet-Friendly-City/" class="project-btn outline">View Live</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 project-item filter-web">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/gallery.jpg" alt="Gallery">
-              </div>
-              <div class="project-info">
-                <h3>Gallery</h3>
-                <p>Anime-inspired photo showcase with elegant animations and transitions.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/gallery.html" class="project-btn">View Details</a>
-                <a href="https://ss-2005.github.io/Gallery/" class="project-btn outline">View Live</a>
-              
-              </div>
-            </div>
-          </div>
-
-          <!-- Blockchain & Web3 Projects -->
-          <div class="col-lg-4 col-md-6 project-item filter-bc filter-web">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/BC1.jpg" alt="Blockchain Voting System - Decentralized Ethereum Voting DApp">
-              </div>
-              <div class="project-info">
-                <h3>Blockchain Voting System</h3>
-                <p>Decentralized Ethereum voting DApp with Solidity smart contracts, MetaMask authorization, and immutable on-chain tallying.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/VotingSys-BC.html" class="project-btn">View Details</a>
-                <a href="https://github.com/SS-2005/Voting-System-Using-Block-Chain" target="_blank" class="project-btn outline">GitHub</a>
-              </div>
-            </div>
-          </div>
-
-
-
-
-  <!-- ================= PROMPT ENGINEERING PROJECTS ================= -->
-
-        
-        <div class="col-lg-4 col-md-6 project-item filter-pe">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/checkmax.jpg" alt="CheckMax Knowledge Assessment and Testing Platform">
-              </div>
-              <div class="project-info">
-                <h3>CheckMax</h3>
-                <p>Interactive test evaluation and knowledge assessment portal leveraging NLP and semantic analysis for study material.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/checkmax.html" class="project-btn">View Details</a>
-              </div>
-            </div>
-          </div>
-
-         <div class="col-lg-4 col-md-6 project-item filter-ai filter-pe">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/DebateSystem.jpg" alt="Debate System Multi-Agent Argumentation Simulation">
-              </div>
-              <div class="project-info">
-                <h3>Debate System</h3>
-                <p>Multi-agent AI debate platform built with LangGraph to orchestrate structured debates and objectively evaluate winners.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/DebateSystem.html" class="project-btn">View Details</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Cyber-Security Projects -->
-          <div class="col-lg-4 col-md-6 project-item filter-cyber filter-ai">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/cyberarena1.png" alt="CyberArena - Autonomous LLM-Based Cybersecurity Simulation Platform">
-              </div>
-              <div class="project-info">
-                <h3>CyberArena</h3>
-                <p>Autonomous LLM multi-agent cybersecurity simulation platform orchestrating local LLMs inside isolated Linux VMs with ReAct loops and policy guardrails.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/cyberarena.html" class="project-btn">View Details</a>
-                <a href="https://github.com/SS-2005/CyberArena-Autonomous-LLM-Based-Cybersecurity-Simulation" target="_blank" class="project-btn outline">GitHub</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="col-lg-4 col-md-6 project-item filter-cyber">
-            <div class="project-content">
-              <div class="project-image">
-                <img src="assets/img/portfolio/scrapewise.jpg" alt="ScrapeWise Web Intelligence and Scam Detection Tool">
-              </div>
-              <div class="project-info">
-                <h3>ScrapeWise</h3>
-                <p>Cybersecurity web scraper that extracts contact details while detecting scam indicators and generating risk reports.</p>
-              </div>
-              <div class="project-actions">
-                <a href="projects/scrapewise.html" class="project-btn">View Details</a>
-                <a href="https://scrape-wise-cyber-tool.netlify.app/" class="project-btn outline">View Live</a>
-              
-              </div>
-  
-
-        
-            </div>
-          </div>
-
         </div>
+
       </div>
     </section>
 
@@ -641,45 +195,114 @@
   
   <!-- Main JS File -->
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/projects-data.js"></script>
 
   <script>
-    // Project filtering functionality
     document.addEventListener('DOMContentLoaded', function() {
+      const projects = Array.isArray(window.PROJECTS_DATA) ? window.PROJECTS_DATA : [];
+      const featuredContainer = document.getElementById('featured-projects-container');
+      const allContainer = document.getElementById('projects-container');
       const filterButtons = document.querySelectorAll('.project-filters button');
-      const projectItems = document.querySelectorAll('.project-item');
+      const countEl = document.getElementById('projects-count');
+      const emptyStateEl = document.getElementById('projects-empty-state');
+      const resetBtn = document.getElementById('reset-project-filters');
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function renderProjectCard(project, isFeaturedSection) {
+        const domainClasses = project.domains.map(d => 'filter-' + d).join(' ');
+        const featuredClass = isFeaturedSection ? 'project-card-featured' : '';
+        const tagsHtml = (project.tags || [])
+          .map(tag => `<span class="project-tag">${escapeHtml(tag)}</span>`)
+          .join('');
+
+        const badgeHtml = isFeaturedSection
+          ? `<div class="project-card-header-meta"><span class="featured-badge"><i class="bi bi-star-fill" aria-hidden="true"></i> Featured</span></div>`
+          : '';
+
+        const actions = [
+          `<a href="${escapeHtml(project.detailsUrl)}" class="project-btn">View Details</a>`
+        ];
+        if (project.githubUrl) {
+          actions.push(`<a href="${escapeHtml(project.githubUrl)}" target="_blank" rel="noopener noreferrer" class="project-btn outline">GitHub</a>`);
+        }
+        if (project.liveUrl) {
+          actions.push(`<a href="${escapeHtml(project.liveUrl)}" target="_blank" rel="noopener noreferrer" class="project-btn outline">View Live</a>`);
+        }
+
+        return `
+          <div class="col-lg-4 col-md-6 d-flex">
+            <div class="project-item ${featuredClass} ${domainClasses} w-100">
+              <div class="project-content">
+                <div class="project-image">
+                  <img src="${escapeHtml(project.thumbnail)}" alt="${escapeHtml(project.thumbnailAlt || project.title)}" loading="lazy">
+                </div>
+                <div class="project-info">
+                  ${badgeHtml}
+                  <h3>${escapeHtml(project.title)}</h3>
+                  <p>${escapeHtml(project.description)}</p>
+                  <div class="project-tags">${tagsHtml}</div>
+                </div>
+                <div class="project-actions">
+                  ${actions.join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderFeatured() {
+        if (!featuredContainer) return;
+        const featuredProjects = projects.filter(p => p.featured);
+        featuredContainer.innerHTML = featuredProjects.map(p => renderProjectCard(p, true)).join('');
+      }
+
+      function renderAll(domainFilter) {
+        if (!allContainer) return;
+        const filtered = domainFilter === 'all'
+          ? projects
+          : projects.filter(p => Array.isArray(p.domains) && p.domains.includes(domainFilter));
+
+        allContainer.innerHTML = filtered.map(p => renderProjectCard(p, false)).join('');
+
+        if (countEl) {
+          countEl.textContent = `Showing ${filtered.length} of ${projects.length} projects`;
+        }
+        if (emptyStateEl) {
+          emptyStateEl.classList.toggle('d-none', filtered.length > 0);
+        }
+      }
+
+      function setActiveFilter(filterValue) {
+        filterButtons.forEach(btn => {
+          const isActive = btn.getAttribute('data-filter') === filterValue;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-pressed', String(isActive));
+        });
+        renderAll(filterValue);
+      }
+
+      renderFeatured();
+      setActiveFilter('all');
 
       filterButtons.forEach(button => {
         button.addEventListener('click', function() {
-          filterButtons.forEach(btn => btn.classList.remove('active'));
-          this.classList.add('active');
-
-          const filterValue = this.getAttribute('data-filter');
-          projectItems.forEach(item => {
-            if (filterValue === '*' || item.classList.contains(filterValue.substring(1))) {
-              item.style.display = 'block';
-            } else {
-              item.style.display = 'none';
-            }
-          });
+          const filterValue = this.getAttribute('data-filter') || 'all';
+          setActiveFilter(filterValue);
         });
       });
 
-      // Dark mode toggle persistence
-      const darkModeToggle = document.getElementById('darkModeToggle');
-      if (darkModeToggle) {
-        const currentTheme = localStorage.getItem('theme');
-        if (currentTheme === 'dark') {
-          document.body.classList.add('dark-mode');
-          darkModeToggle.checked = true;
-        }
-        darkModeToggle.addEventListener('change', function() {
-          if (this.checked) {
-            document.body.classList.add('dark-mode');
-            localStorage.setItem('theme', 'dark');
-          } else {
-            document.body.classList.remove('dark-mode');
-            localStorage.setItem('theme', 'light');
-          }
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function() {
+          setActiveFilter('all');
         });
       }
     });

@@ -133,7 +133,7 @@
       </div>
     </div>
 
-    <!-- Project Details Section -->
+        <!-- Project Details Section -->
     <section id="project-details" class="project-details section">
       <div class="container" data-aos="fade-up">
         <div class="row gy-4">
@@ -156,34 +156,6 @@
                 <li><strong>Project Year</strong>: 2025</li>
               </ul>
             </div>
-            <div class="portfolio-description">
-              <h2>Fake Review Detection</h2>
-              <p>A Fake comments detection Model that identify and analyze reviews, Trained on Kaggle Review Dataset</p>
-             <h3>Technical Approach</h3>
-<ul>
-  <li>Implements a supervised binary text classification pipeline using a custom PyTorch neural network.</li>
-  <li>Transforms raw review text into numerical feature vectors using CountVectorizer (bag-of-words representation).</li>
-  <li>Uses a shallow feed-forward neural network with ReLU activation for non-linear feature learning.</li>
-  <li>Trains the model using Binary Cross Entropy with Logits loss for stable binary classification.</li>
-  <li>Applies mini-batch gradient descent with the Adam optimizer for efficient convergence.</li>
-  <li>Splits data into training and testing sets to evaluate generalization performance.</li>
-  <li>Persists trained model weights and vectorizer artifacts for reuse during inference.</li>
-  <li>Performs inference by applying sigmoid activation to model outputs to compute prediction confidence.</li>
-</ul>
-
-<h3>Key Features</h3>
-<ul>
-  <li>Binary classification of textual reviews into genuine or fake categories.</li>
-  <li>Custom PyTorch Dataset and DataLoader for scalable batch processing.</li>
-  <li>Confidence score generation alongside predictions using probabilistic outputs.</li>
-  <li>Supports both single-review and batch-review inference.</li>
-  <li>Model and feature extractor persistence using Torch serialization and Pickle.</li>
-  <li>Fully local execution without reliance on external APIs.</li>
-  <li>Extensible architecture allowing replacement of CountVectorizer with TF-IDF or embeddings.</li>
-</ul>
-
-              
-            </div>
           </div>
           <div class="col-lg-6">
             <div class="portfolio-details-slider swiper">
@@ -193,6 +165,50 @@
                 </div>
               </div>
               <div class="swiper-pagination"></div>
+            </div>
+          </div>
+        </div>
+        <div class="case-study-wrapper">
+
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-compass" aria-hidden="true"></i> 1. Overview &amp; Problem Statement</h2>
+            <p>Fake Review Detection is a supervised binary text classification system trained on the Kaggle Review Dataset to distinguish genuine customer reviews from fraudulent or manipulated ones.</p>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-diagram-3" aria-hidden="true"></i> 2. Architecture &amp; Workflow</h2>
+            <div class="case-study-workflow">
+              <div class="workflow-step">
+                <span class="workflow-step-label">1. Text Preprocessing</span>
+                <p>Tokenizes and vectorizes review text into numerical representations for neural network ingestion.</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">2. Batch Data Pipeline</span>
+                <p>Custom PyTorch Dataset and DataLoader classes handle scalable mini-batch training.</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">3. Binary Classification</span>
+                <p>A custom PyTorch neural network classifies each review as genuine or fraudulent.</p>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-layers" aria-hidden="true"></i> 3. Technology Stack</h2>
+            <ul class="case-study-list">
+              <li>Deep Learning &amp; ML: Python, PyTorch (custom Dataset, DataLoader, neural network), TensorFlow.</li>
+              <li>Dataset: Kaggle Review Dataset.</li>
+            </ul>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-cpu" aria-hidden="true"></i> 4. Implementation &amp; Key Engineering Decisions</h2>
+            <ul class="case-study-list">
+              <li>Custom PyTorch Dataset and DataLoader pipeline for scalable batch processing of review text.</li>
+              <li>Supervised binary classification architecture tailored for fraudulent review detection.</li>
+            </ul>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-link-45deg" aria-hidden="true"></i> Links &amp; Demonstration</h2>
+            <div class="case-study-links">
+              <a href="https://github.com/SS-2005/Fake_Review_Detector" target="_blank" rel="noopener noreferrer" class="project-btn"><i class="bi bi-github"></i> GitHub Repository</a>
             </div>
           </div>
         </div>

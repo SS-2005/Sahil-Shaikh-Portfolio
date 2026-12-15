@@ -146,7 +146,7 @@
       </div>
     </div>
 
-    <!-- Project Details Section -->
+        <!-- Project Details Section -->
     <section id="project-details" class="project-details section">
       <div class="container" data-aos="fade-up">
         <div class="row gy-4">
@@ -180,28 +180,6 @@
                 <li><strong>Security &amp; Governance</strong>: SHA-256 Packet-Hash Approval, Human Handoffs &amp; Tenant Isolation</li>
               </ul>
             </div>
-            <div class="portfolio-description">
-              <h2>ApplyPilot AI: Autonomous, Browser-Driven, Human-Approved Job Application Platform</h2>
-              <p>ApplyPilot AI is a privacy-first recruitment intelligence assistant that builds a traceable candidate knowledge base from multiple resumes, discovers and applies to jobs autonomously using your live Chrome window (via Chrome DevTools Protocol) or a real Playwright Chromium browser, evaluates match compatibility transparently without paid APIs, fills multi-step applications, and enforces packet-hash-bound approval and strict human handoffs whenever logins, CAPTCHAs, or unknown required answers appear.</p>
-              
-              <h3>Architecture Overview</h3>
-              <ul>
-                <li><strong>Frontend Dashboard (Next.js + React + Tailwind CSS)</strong>: Provides Overview Dashboard, Onboarding Chat (multi-resume PDF/DOCX/TXT upload &amp; conflict resolution), Knowledge Base editor with source-grounded evidence passages, Discover &amp; Apply workspace, Browser Activity timeline, and Settings.</li>
-                <li><strong>FastAPI Backend &amp; LangGraph Orchestration</strong>: Manages the unified Discover &amp; Apply state machine, semantic field mapping, SHA-256 approval gates (<code>ApprovalRecord</code>), and optional Gmail OAuth 2.0 triage.</li>
-                <li><strong>Browser Engine (Chrome CDP + Playwright)</strong>: Attaches to an active Google Chrome session (<code>127.0.0.1:9222</code>) or headed Playwright Chromium with an injected on-page HUD displaying live agent thoughts, highlighted actions, and Stop/Resume controls.</li>
-                <li><strong>Data &amp; Async Queue (PostgreSQL + pgvector, Redis, Celery)</strong>: Stores tenant-isolated candidate facts, resume versions, vector embeddings, and application records, with SQLite fallback for lightweight local development.</li>
-                <li><strong>Free-Only LLM Gateway</strong>: Enforces local Ollama inference by default alongside allowlisted free-tier providers (Gemini Free, OpenRouter <code>:free</code>, Groq Free), blocking paid fallbacks in code.</li>
-              </ul>
-              
-              <h3>Key Capabilities &amp; Features</h3>
-              <ul>
-                <li><strong>Unified Discover &amp; Apply Workflow</strong>: Supports <em>Mode 1 (Apply by Job URL)</em> for single-tab form filling and submission, and <em>Mode 2 (Search &amp; Apply Automatically)</em> querying Bing/DuckDuckGo and custom career URLs up to a target application count with configurable timer limits (<code>10</code>&ndash;<code>300s</code>).</li>
-                <li><strong>Interactive Knowledge Base Learning</strong>: Pauses cleanly when a portal asks for an unknown mandatory field, captures your input in Chrome or the UI, persists it back to the Knowledge Base so it never asks twice, and respects user-edited fields.</li>
-                <li><strong>Backend-Enforced Approval &amp; Anti-Bot Compliance</strong>: Application packets and outbound emails require SHA-256 packet-hash approval; any edit invalidates prior approval. CAPTCHAs, Cloudflare/Turnstile, MFA, and login walls trigger a human handoff pause rather than bypassing.</li>
-                <li><strong>Strict Tenant Isolation &amp; Privacy Consent</strong>: All database records, uploads, and browser profiles are scoped per user, with explicit External Inference Privacy Consent required before any off-device LLM call.</li>
-                <li><strong>Comprehensive Verification Suite</strong>: Validated by 24 automated tests across 7 modules covering resume parsing, SSRF blocking, approval-gate integrity, LangGraph workflows, and live Playwright E2E flows against a built-in Mock Career Portal.</li>
-              </ul>
-            </div>
           </div>
           <div class="col-lg-6">
             <div class="portfolio-details-slider swiper">
@@ -214,6 +192,83 @@
                 </div>
               </div>
               <div class="swiper-pagination"></div>
+            </div>
+          </div>
+        </div>
+        <div class="case-study-wrapper">
+
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-compass" aria-hidden="true"></i> 1. Overview &amp; Problem Statement</h2>
+            <p>ApplyPilot AI is a privacy-first, autonomous recruitment intelligence and job application platform. Job seekers often spend hours tailoring resumes and filling repetitive multi-step application forms, while automated tools risk hallucinating credentials or submitting unapproved applications.</p>
+<p>ApplyPilot builds a traceable candidate knowledge base from multiple resumes, discovers and evaluates jobs transparently without paid APIs, fills multi-step applications in a real browser, and enforces SHA-256 packet-hash-bound human approval.</p>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-diagram-3" aria-hidden="true"></i> 2. Architecture &amp; Workflow</h2>
+            <div class="case-study-workflow">
+              <div class="workflow-step">
+                <span class="workflow-step-label">1. Multi-Resume Knowledge Base</span>
+                <p>Ingests PDF, DOCX, and TXT resumes, resolves conflicts, and stores traceable source-grounded evidence passages in PostgreSQL (pgvector).</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">2. Job Discovery &amp; Matching</span>
+                <p>Discovers roles and scores match compatibility transparently using free-only LLM policies (local Ollama, Gemini Free, OpenRouter :free, or Groq Free).</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">3. Live Browser Automation</span>
+                <p>Attaches to a live Chrome session via Chrome DevTools Protocol (port 9222) or headed Playwright Chromium with an on-page HUD to fill multi-step forms.</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">4. Human-Approved Submission</span>
+                <p>Enforces SHA-256 packet-hash approval gates (ApprovalRecord) and triggers strict human handoffs whenever logins, CAPTCHAs, or unknown required answers appear.</p>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-layers" aria-hidden="true"></i> 3. Technology Stack</h2>
+            <ul class="case-study-list">
+              <li>Frontend: Next.js, React, TypeScript, Tailwind CSS (Dashboard, Onboarding Chat, Knowledge Base editor, Browser Activity timeline).</li>
+              <li>Backend &amp; Orchestration: Python 3.11+, FastAPI, LangGraph state machine, Redis &amp; Celery background workers.</li>
+              <li>Data &amp; Vector Storage: PostgreSQL with pgvector for candidate knowledge base and evidence passages.</li>
+              <li>Browser &amp; LLMs: Chrome CDP (port 9222), Playwright Chromium, Ollama (llama3.1:8b default), and optional Gmail OAuth 2.0 triage.</li>
+            </ul>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-cpu" aria-hidden="true"></i> 4. Implementation &amp; Key Engineering Decisions</h2>
+            <ul class="case-study-list">
+              <li>Free-Only LLM Policy: Supports 100% local Ollama inference by default with optional free-tier cloud fallbacks, avoiding paid API lock-in.</li>
+              <li>SHA-256 Packet-Hash Approval: Every application packet is hashed and bound to an ApprovalRecord so nothing is submitted without explicit user sign-off.</li>
+              <li>Strict Human Handoffs &amp; Security: Automatically pauses and hands control to the user on login walls, CAPTCHAs, or unmapped required fields, with SSRF blocking and tenant isolation.</li>
+            </ul>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> 5. Evaluation, Results &amp; Measurable Outcomes</h2>
+            <div class="case-study-metrics">
+              <div class="metric-box">
+                <span class="metric-label">Automated Test Suite</span>
+                <span class="metric-value">24 Tests Across 7 Modules</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Approval Integrity</span>
+                <span class="metric-value">SHA-256 Packet-Hash Gate</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Default Local Model</span>
+                <span class="metric-value">llama3.1:8b via Ollama</span>
+              </div>
+            </div>
+            <p>Validated by 24 automated tests across 7 modules covering resume parsing, SSRF blocking, semantic field mapping, and approval workflows.</p>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> 6. Limitations &amp; Future Improvements</h2>
+            <ul class="case-study-list">
+              <li>Intentionally pauses for human handoff on CAPTCHAs, two-factor logins, and novel required questions rather than attempting to bypass anti-bot controls.</li>
+              <li>Requires a local Chrome CDP session or Playwright Chromium runtime for browser-driven form filling.</li>
+            </ul>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-link-45deg" aria-hidden="true"></i> Links &amp; Demonstration</h2>
+            <div class="case-study-links">
+              <a href="https://github.com/SS-2005/ApplyPilot-AI" target="_blank" rel="noopener noreferrer" class="project-btn"><i class="bi bi-github"></i> GitHub Repository</a> <a href="#video-demo" class="project-btn outline"><i class="bi bi-play-circle"></i> Watch Video Demonstration</a>
             </div>
           </div>
         </div>

@@ -3538,3 +3538,306 @@ body { transition: background-color .35s ease, color .35s ease; }
 .signature-block { margin-top:30px; padding-top:22px; border-top:1px solid color-mix(in srgb, var(--default-color), transparent 88%); }
 @media (prefers-reduced-motion: reduce) { html{scroll-behavior:auto!important;} [data-aos]{transition:none!important; transform:none!important;} .stats .stats-item .counter-plus{transition:none;} }
 @media (max-width:768px) { .stats .stats-item .counter-plus{font-size:40px;} .motivation-section p{font-size:16px;} }
+
+/*--------------------------------------------------------------
+# Projects Page: Featured & Catalogue Sections
+--------------------------------------------------------------*/
+.projects-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.projects-section-eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--accent-color);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.projects-section-header h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.projects-section-subtitle {
+  margin: 6px 0 0;
+  color: color-mix(in srgb, var(--default-color), transparent 28%);
+  font-size: 15px;
+  max-width: 680px;
+}
+
+.projects-section-divider {
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 86%);
+  margin: 44px 0 40px;
+}
+
+.project-item {
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+  display: flex;
+  flex-direction: column;
+}
+
+.project-item .project-content {
+  position: relative;
+}
+
+.project-item.project-card-featured {
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 45%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18), 0 0 0 1px color-mix(in srgb, var(--accent-color), transparent 85%);
+  background: color-mix(in srgb, var(--surface-color), var(--accent-color) 3%);
+}
+
+.project-item.project-card-featured:hover {
+  border-color: var(--accent-color);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24), 0 0 0 1px color-mix(in srgb, var(--accent-color), transparent 60%);
+}
+
+.project-card-header-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.featured-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  background: color-mix(in srgb, var(--accent-color), transparent 84%);
+  color: var(--accent-color);
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 55%);
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.project-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  background: color-mix(in srgb, var(--default-color), transparent 92%);
+  color: color-mix(in srgb, var(--default-color), transparent 15%);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 84%);
+}
+
+.project-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.project-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.projects-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.projects-count {
+  font-size: 14px;
+  color: color-mix(in srgb, var(--default-color), transparent 30%);
+  margin: 0;
+}
+
+.projects-empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  border-radius: 12px;
+  background: var(--surface-color);
+  border: 1px dashed color-mix(in srgb, var(--default-color), transparent 78%);
+  margin: 16px 0 32px;
+}
+
+.projects-empty-state i {
+  font-size: 36px;
+  color: var(--accent-color);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.projects-empty-state h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+  color: var(--heading-color);
+}
+
+.projects-empty-state p {
+  color: color-mix(in srgb, var(--default-color), transparent 28%);
+  margin-bottom: 18px;
+}
+
+/*--------------------------------------------------------------
+# Standardized Project Case-Study Detail Pages
+--------------------------------------------------------------*/
+.case-study-wrapper {
+  margin-top: 36px;
+}
+
+.case-study-card {
+  background: var(--surface-color);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+  border-radius: 12px;
+  padding: 26px 28px;
+  margin-bottom: 24px;
+}
+
+.case-study-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--heading-color);
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+}
+
+.case-study-section-title i {
+  color: var(--accent-color);
+  font-size: 19px;
+}
+
+.case-study-card p {
+  color: color-mix(in srgb, var(--default-color), transparent 14%);
+  line-height: 1.75;
+  margin-bottom: 12px;
+}
+
+.case-study-card p:last-child {
+  margin-bottom: 0;
+}
+
+.case-study-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.case-study-list li {
+  color: color-mix(in srgb, var(--default-color), transparent 14%);
+  line-height: 1.7;
+  margin-bottom: 8px;
+}
+
+.case-study-list li:last-child {
+  margin-bottom: 0;
+}
+
+.case-study-workflow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.workflow-step {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--default-color), transparent 95%);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+}
+
+.workflow-step-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--accent-color);
+  margin-bottom: 6px;
+}
+
+.workflow-step p {
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.case-study-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.metric-box {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent-color), transparent 92%);
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 72%);
+}
+
+.metric-box .metric-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: color-mix(in srgb, var(--default-color), transparent 28%);
+  margin-bottom: 4px;
+}
+
+.metric-box .metric-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.case-study-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.project-page .tech-badge {
+  display: inline-block;
+  background: color-mix(in srgb, var(--accent-color), transparent 88%);
+  color: var(--accent-color);
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 68%);
+  padding: 3px 10px;
+  border-radius: 5px;
+  margin: 3px 4px 3px 0;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .case-study-card {
+    padding: 20px 18px;
+  }
+  .projects-section-header h2 {
+    font-size: 24px;
+  }
+}

@@ -146,7 +146,7 @@
       </div>
     </div>
 
-    <!-- Project Details Section -->
+        <!-- Project Details Section -->
     <section id="project-details" class="project-details section">
       <div class="container" data-aos="fade-up">
         <div class="row gy-4">
@@ -177,29 +177,6 @@
                 <li><strong>Safety & Isolation</strong>: Command Whitelisting, Guardrails & Snapshot Rollback</li>
               </ul>
             </div>
-            <div class="portfolio-description">
-              <h2>CyberArena: Autonomous AI Agent Cybersecurity Platform</h2>
-              <p>CyberArena is an autonomous AI agent experimentation platform designed for isolated cybersecurity research and security evaluation. It provides an interactive web dashboard for orchestrating, observing, and evaluating autonomous AI agents operating inside dedicated, isolated Linux virtual machines powered entirely by local Large Language Models (via Ollama).</p>
-              
-              <h3>Architecture Overview</h3>
-              <ul>
-                <li><strong>Frontend Dashboard (React + TypeScript + Vite)</strong>: Features live interactive terminal controls, local LLM diagnostics, model selectors, and real-time multi-agent execution timelines.</li>
-                <li><strong>CyberArena Backend (FastAPI)</strong>: Manages the autonomous ReAct loop (Thought &rarr; Tool Call &rarr; Observation), multi-agent concurrent scheduling, and security policy enforcement.</li>
-                <li><strong>Hypervisor & Guest Virtualization</strong>: Oracle VirtualBox host-only network (192.168.32.x) with target Ubuntu VMs executing commands via isolated Paramiko SSH sessions.</li>
-                <li><strong>Local Inference Engine (Ollama)</strong>: 100% offline local inference with zero cloud dependency and zero sensitive data leakage.</li>
-              </ul>
-              
-              <h3>Key Capabilities & Features</h3>
-              <ul>
-                <li><strong>Strict Hypervisor & Network Isolation</strong>: Target virtual machines run on a dedicated host-only subnet with strict SSH command sandboxing, protecting the host operating system from rogue commands.</li>
-                <li><strong>Autonomous Multi-Agent ReAct Execution</strong>: Agents independently plan steps, execute guest commands, observe actual outputs, adapt strategies based on errors, and synthesize evidence-backed conclusions.</li>
-                <li><strong>Privileged Guest Tools with Auto-Elevation</strong>: Suite of tools for administrative operations (<code>execute_command</code>, <code>install_package</code>, <code>restart_service</code>, <code>modify_system_config</code>, <code>create_user</code>, <code>read_file</code>, <code>write_file</code>) with automated sudo escalation.</li>
-                <li><strong>Destructive Operation Guardrails</strong>: Strict security policies intercept and neutralize hazardous operations such as recursive root deletion (<code>rm -rf /</code>), raw disk overwrite, filesystem reformatting, and fork bombs.</li>
-                <li><strong>Anti-Repetition Intelligence</strong>: Runtime loop and guided system prompts prevent LLMs from looping or re-executing failed commands.</li>
-                <li><strong>Real-Time Observability</strong>: Live terminal output streaming, agent thought logs, and interactive milestone graphs via WebSockets and Server-Sent Events.</li>
-                <li><strong>Clean Baseline Snapshot Rollback</strong>: Instant snapshot creation and restore capability to ensure clean testing baselines across evaluation runs.</li>
-              </ul>
-            </div>
           </div>
           <div class="col-lg-6">
             <div class="portfolio-details-slider swiper">
@@ -212,6 +189,84 @@
                 </div>
               </div>
               <div class="swiper-pagination"></div>
+            </div>
+          </div>
+        </div>
+        <div class="case-study-wrapper">
+
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-compass" aria-hidden="true"></i> 1. Overview &amp; Problem Statement</h2>
+            <p>CyberArena is an autonomous AI agent experimentation platform built for isolated cybersecurity research and security evaluation. Traditional cloud-hosted agent setups risk exposing sensitive system telemetry or executing unsafe commands on host machines.</p>
+<p>CyberArena solves this by providing an interactive web dashboard for orchestrating, observing, and evaluating autonomous AI agents operating inside dedicated, isolated Linux virtual machines powered entirely by local Large Language Models via Ollama.</p>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-diagram-3" aria-hidden="true"></i> 2. Architecture &amp; Workflow</h2>
+            <div class="case-study-workflow">
+              <div class="workflow-step">
+                <span class="workflow-step-label">1. Scenario &amp; VM Provisioning</span>
+                <p>Configuration-driven scenarios (configs/scenarios/) launch or restore clean Ubuntu VM baselines in Oracle VirtualBox on an isolated host-only subnet (192.168.32.0/24).</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">2. Autonomous ReAct Loop</span>
+                <p>The FastAPI backend drives a Thought → Tool Call → Observation loop using local Ollama models (Qwen 2.5 1.5B, LLaMA 3.2 1B/3B, Qwen 3 4B) with SQLite persistence.</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">3. Sandboxed Guest Execution</span>
+                <p>Approved tool calls (execute_command, install_package, modify_system_config, read_file, write_file) run inside the guest VM over isolated Paramiko SSH sessions.</p>
+              </div>
+              <div class="workflow-step">
+                <span class="workflow-step-label">4. Guardrails, Telemetry &amp; Scoring</span>
+                <p>Security policies block destructive operations, WebSockets/SSE stream live thought logs and terminal output, and the evaluation engine computes factual completion and latency scorecards.</p>
+              </div>
+            </div>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-layers" aria-hidden="true"></i> 3. Technology Stack</h2>
+            <ul class="case-study-list">
+              <li>Frontend: React, TypeScript, Vite with live terminal controls, model selectors, and multi-agent execution timelines.</li>
+              <li>Backend &amp; Orchestration: Python, FastAPI, SQLite persistence, WebSockets / Server-Sent Events (SSE).</li>
+              <li>Local LLM Inference: Ollama running Qwen 2.5 (1.5B), LLaMA 3.2 (1B/3B), and Qwen 3 (4B) 100% offline.</li>
+              <li>Virtualization &amp; Isolation: Oracle VirtualBox host-only network (192.168.32.0/24) and Paramiko SSH sandboxing.</li>
+            </ul>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-cpu" aria-hidden="true"></i> 4. Implementation &amp; Key Engineering Decisions</h2>
+            <ul class="case-study-list">
+              <li>Strict Hypervisor &amp; Network Isolation: Target Ubuntu VMs run on a dedicated host-only subnet with SSH command sandboxing to protect the host OS from rogue commands.</li>
+              <li>Destructive Operation Guardrails: Security policy enforcement intercepts and neutralizes hazardous operations such as recursive root deletion (rm -rf /), raw disk overwrites, filesystem reformatting, and fork bombs.</li>
+              <li>Privileged Guest Tools with Auto-Elevation: Built-in administrative tool suite with automated sudo escalation and an immutable audit logger recording security checks, snapshots, recoveries, and kills.</li>
+              <li>Anti-Repetition &amp; Snapshot Rollback: Runtime loop detection and guided prompts prevent LLMs from repeating failed commands, while snapshot rollback restores clean baselines between evaluation runs.</li>
+            </ul>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> 5. Evaluation, Results &amp; Measurable Outcomes</h2>
+            <div class="case-study-metrics">
+              <div class="metric-box">
+                <span class="metric-label">Inference Mode</span>
+                <span class="metric-value">100% Offline (Ollama)</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Network Subnet</span>
+                <span class="metric-value">192.168.32.0/24 Host-Only</span>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label">Evaluation Output</span>
+                <span class="metric-value">Completion %, Detection Latency &amp; Scorecard</span>
+              </div>
+            </div>
+            <p>Objective Performance Evaluation Engine computes factual completion percentages, detection latency, and milestone scorecards without subjective bias.</p>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> 6. Limitations &amp; Future Improvements</h2>
+            <ul class="case-study-list">
+              <li>Requires local Oracle VirtualBox hypervisor and sufficient host RAM/CPU to run Ubuntu guest VMs alongside local Ollama models.</li>
+              <li>Designed for controlled lab experimentation on isolated host-only subnets rather than production network scanning.</li>
+            </ul>
+          </div>
+          <div class="case-study-card">
+            <h2 class="case-study-section-title"><i class="bi bi-link-45deg" aria-hidden="true"></i> Links &amp; Demonstration</h2>
+            <div class="case-study-links">
+              <a href="https://github.com/SS-2005/CyberArena-Autonomous-LLM-Based-Cybersecurity-Simulation" target="_blank" rel="noopener noreferrer" class="project-btn"><i class="bi bi-github"></i> GitHub Repository</a> <a href="#video-demo" class="project-btn outline"><i class="bi bi-play-circle"></i> Watch Video Demonstration</a>
             </div>
           </div>
         </div>
