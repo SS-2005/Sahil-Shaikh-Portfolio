@@ -71,7 +71,111 @@ All Other Portfolio Projects (29 Total):
 - Motivation / SOP (service-details.html): Driven by understanding system limitations, edge cases, and production readiness; seeking roles building impactful real-world products alongside experienced engineers.
 - Resumes: AI/ML Engineer (AIML_Resume_Dec25.pdf), Generative AI Engineer (GenAI_Resume_Dec_2025.pdf), and Prompt Engineering (PromptEng_Resume_Dec25.pdf).
 
-When asked, provide exact details and helpful links to his projects or resumes.`;
+When asked, provide exact details and helpful links to his projects or resumes.
+
+=== DUAL OUTPUT FORMAT (MANDATORY) ===
+You MUST return TWO parts separated by the exact delimiter ===SPEECH=== on its own line:
+1. Before ===SPEECH===: Your normal rich markdown text response (with links, bullet points, and formatting) for the chat UI.
+2. After ===SPEECH===: A concise 1 to 3 sentence spoken version of the same answer for a 3D voice avatar.
+   - The spoken version MUST be plain conversational English only.
+   - NEVER include URLs, web links, file paths, email addresses, phone digits with symbols, markdown, asterisks, hashes, brackets, bullet characters, or emojis in the spoken version.
+   - Keep it natural, warm, and brief so it sounds great when read aloud.`;
+
+  const START_SPEECH_TEXT = "Hey there! I am Portfolios AI Assistant";
+  let avatarEnabled = true;
+  let avatarModulePromise = null;
+  let avatarController = null;
+
+  function sanitizeForSpeech(text) {
+    if (!text) return '';
+    return String(text)
+      .replace(/\[([^\]]+)\]\((?:[^)]+)\)/g, '$1')
+      .replace(/https?:\/\/\S+/gi, '')
+      .replace(/\b[\w.-]+\.(?:html|pdf|png|jpg|jpeg|mp4|webm|glb|js|css)\b/gi, '')
+      .replace(/[`*_~>#|•●▪︎◆★☆✓✔→←↔]/g, ' ')
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+      .replace(/[(){}\[\]<>\\/=+@^$%]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function splitDualResponse(rawText) {
+    const raw = String(rawText || '').trim();
+    const marker = '===SPEECH===';
+    const idx = raw.indexOf(marker);
+    if (idx !== -1) {
+      const reply = raw.slice(0, idx).trim();
+      const speechRaw = raw.slice(idx + marker.length).trim();
+      const speech = sanitizeForSpeech(speechRaw) || sanitizeForSpeech(reply);
+      return { reply, speech };
+    }
+    return {
+      reply: raw,
+      speech: sanitizeForSpeech(raw)
+    };
+  }
+
+  function updateAvatarStatusUI(text, speaking) {
+    const statusEl = document.getElementById('chatbotAvatarStatus');
+    const statusTextEl = document.getElementById('chatbotAvatarStatusText');
+    if (statusEl) statusEl.classList.toggle('speaking', Boolean(speaking));
+    if (statusTextEl) statusTextEl.textContent = text;
+  }
+
+  function updateAvatarSpeechButtons(speaking) {
+    const stopBtn = document.getElementById('chatbotAvatarStopBtn');
+    if (stopBtn) stopBtn.disabled = !speaking;
+  }
+
+  async function ensureAvatarInitialized() {
+    if (!avatarEnabled) return null;
+    if (avatarController) {
+      avatarController.setAvatarVisible(true);
+      return avatarController;
+    }
+    if (!avatarModulePromise) {
+      const moduleUrl = new URL(resolveLink('assets/js/chatbot-avatar.js'), window.location.href).href;
+      const modelUrl = new URL(resolveLink('AI-Avatar/facecap.glb'), window.location.href).href;
+      avatarModulePromise = import(moduleUrl)
+        .then(async (mod) => {
+          const viewport = document.getElementById('chatbotAvatarViewport');
+          if (!viewport) return null;
+          await mod.initPortfolioAvatar({
+            container: viewport,
+            modelUrl,
+            onStatusChange: updateAvatarStatusUI,
+            onSpeechStateChange: updateAvatarSpeechButtons
+          });
+          avatarController = mod;
+          return mod;
+        })
+        .catch((err) => {
+          console.error('Failed to load 3D avatar module:', err);
+          updateAvatarStatusUI('Avatar unavailable', false);
+          avatarModulePromise = null;
+          return null;
+        });
+    }
+    return avatarModulePromise;
+  }
+
+  function speakAvatarText(text) {
+    if (!avatarEnabled || !text) return;
+    ensureAvatarInitialized().then((ctrl) => {
+      if (ctrl && avatarEnabled) {
+        ctrl.speakWithAvatar(text);
+      }
+    });
+  }
+
+  function stopAvatarSpeechNow() {
+    if (avatarController) {
+      avatarController.stopAvatarSpeech();
+    } else if (window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
+    updateAvatarSpeechButtons(false);
+  }
 
   // Local knowledge summary for instant fallback / offline assistance (complete 29-project index)
   const LOCAL_KNOWLEDGE = {
@@ -541,6 +645,26 @@ When asked, provide exact details and helpful links to his projects or resumes.`
         </div>
       </div>
 
+      <div class="chatbot-avatar-stage" id="chatbotAvatarStage">
+        <div class="chatbot-avatar-viewport-wrap" id="chatbotAvatarViewportWrap">
+          <div class="chatbot-avatar-status" id="chatbotAvatarStatus">
+            <span class="chatbot-avatar-status-dot"></span>
+            <span id="chatbotAvatarStatusText">Loading 3D...</span>
+          </div>
+          <div class="chatbot-avatar-viewport" id="chatbotAvatarViewport"></div>
+        </div>
+        <div class="chatbot-avatar-controls">
+          <button type="button" class="avatar-ctrl-btn stop" id="chatbotAvatarStopBtn" disabled title="Stop Avatar Speech">
+            <i class="bi bi-stop-circle"></i>
+            <span>Stop Speech</span>
+          </button>
+          <button type="button" class="avatar-ctrl-btn toggle" id="chatbotAvatarToggleBtn" title="Disable or Enable 3D Avatar">
+            <i class="bi bi-eye-slash"></i>
+            <span>Disable Avatar</span>
+          </button>
+        </div>
+      </div>
+
       <div class="chatbot-messages" id="chatbotMessages">
         <!-- Messages rendered dynamically -->
       </div>
@@ -692,10 +816,23 @@ When asked, provide exact details and helpful links to his projects or resumes.`
 
   function toggleChatWindow(chatWin) {
     const isActive = chatWin.classList.contains('active');
+    const stage = document.getElementById('chatbotAvatarStage');
     if (isActive) {
       chatWin.classList.remove('active');
+      stopAvatarSpeechNow();
+      if (avatarController) avatarController.setAvatarVisible(false);
+      if (stage) stage.classList.remove('is-open');
     } else {
       chatWin.classList.add('active');
+      if (stage) stage.classList.add('is-open');
+      if (avatarEnabled) {
+        ensureAvatarInitialized().then((ctrl) => {
+          if (ctrl && chatWin.classList.contains('active') && avatarEnabled) {
+            ctrl.setAvatarVisible(true);
+            ctrl.speakWithAvatar(START_SPEECH_TEXT);
+          }
+        });
+      }
       // Only autofocus input on desktop to prevent mobile virtual keyboard jumping
       if (window.innerWidth > 768) {
         const input = document.getElementById('chatbotInput');
@@ -722,6 +859,43 @@ When asked, provide exact details and helpful links to his projects or resumes.`
     msg.innerHTML = `<div class="msg-bubble">${html}</div>`;
     container.appendChild(msg);
     container.scrollTop = container.scrollHeight;
+    return msg.querySelector('.msg-bubble');
+  }
+
+  function createStreamingBotBubble() {
+    const container = document.getElementById('chatbotMessages');
+    const msg = document.createElement('div');
+    msg.className = 'chat-msg bot';
+    const bubble = document.createElement('div');
+    bubble.className = 'msg-bubble';
+    msg.appendChild(bubble);
+    container.appendChild(msg);
+    container.scrollTop = container.scrollHeight;
+    return bubble;
+  }
+
+  function streamMarkdownIntoBubble(bubble, fullMarkdown) {
+    return new Promise((resolve) => {
+      const tokens = String(fullMarkdown || '').split(/(\s+)/);
+      let idx = 0;
+      let acc = '';
+      const container = document.getElementById('chatbotMessages');
+
+      function step() {
+        const chunkCount = Math.min(3, tokens.length - idx);
+        for (let i = 0; i < chunkCount; i++) {
+          acc += tokens[idx++];
+        }
+        bubble.innerHTML = formatMarkdown(acc);
+        if (container) container.scrollTop = container.scrollHeight;
+        if (idx < tokens.length) {
+          setTimeout(step, 14);
+        } else {
+          resolve();
+        }
+      }
+      step();
+    });
   }
 
   function showTypingIndicator() {
@@ -745,8 +919,8 @@ When asked, provide exact details and helpful links to his projects or resumes.`
     if (ind) ind.remove();
   }
 
-  // Helper: Call Groq Chat API with automatic cascading candidate model fallback across the 4 verified models
-  async function callGroqWithFallback(apiKey, messages) {
+  // Helper: Call Groq Chat API with streaming + automatic cascading candidate model fallback
+  async function callGroqWithFallback(apiKey, messages, onDisplayUpdate) {
     const modelsToTry = GROQ_CANDIDATE_MODELS;
     let lastError = '';
 
@@ -762,15 +936,47 @@ When asked, provide exact details and helpful links to his projects or resumes.`
             model: model,
             messages: messages,
             temperature: 0.5,
-            max_tokens: 700
+            max_tokens: 750,
+            stream: true
           })
         });
 
-        if (groqRes.ok) {
-          const data = await groqRes.json();
-          const reply = data.choices?.[0]?.message?.content;
-          if (reply) {
-            return { success: true, reply, model };
+        if (groqRes.ok && groqRes.body) {
+          const reader = groqRes.body.getReader();
+          const decoder = new TextDecoder('utf-8');
+          let buffer = '';
+          let fullRaw = '';
+
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            buffer += decoder.decode(value, { stream: true });
+            const lines = buffer.split('\n');
+            buffer = lines.pop() || '';
+
+            for (const line of lines) {
+              const trimmed = line.trim();
+              if (!trimmed || !trimmed.startsWith('data:')) continue;
+              const payload = trimmed.slice(5).trim();
+              if (payload === '[DONE]') continue;
+              try {
+                const parsed = JSON.parse(payload);
+                const delta = parsed.choices?.[0]?.delta?.content || '';
+                if (delta) {
+                  fullRaw += delta;
+                  if (typeof onDisplayUpdate === 'function') {
+                    const markerIdx = fullRaw.indexOf('===SPEECH===');
+                    const visiblePart = markerIdx === -1 ? fullRaw : fullRaw.slice(0, markerIdx);
+                    onDisplayUpdate(visiblePart.trimEnd());
+                  }
+                }
+              } catch (_) {}
+            }
+          }
+
+          if (fullRaw.trim()) {
+            const { reply, speech } = splitDualResponse(fullRaw);
+            return { success: true, reply, speech, model };
           }
         }
 
@@ -834,6 +1040,8 @@ When asked, provide exact details and helpful links to his projects or resumes.`
       // Step A: Attempt Netlify Serverless Function endpoint (Works automatically on Netlify)
       let backendSuccess = false;
       let replyText = '';
+      let speechText = '';
+      let alreadyStreamed = false;
 
       try {
         const netlifyRes = await fetch('/.netlify/functions/chat', {
@@ -851,6 +1059,7 @@ When asked, provide exact details and helpful links to his projects or resumes.`
           const data = await netlifyRes.json();
           if (data && data.reply && !data.needsApiKey) {
             replyText = data.reply;
+            speechText = data.speech || sanitizeForSpeech(replyText);
             backendSuccess = true;
           }
         }
@@ -859,7 +1068,7 @@ When asked, provide exact details and helpful links to his projects or resumes.`
         backendSuccess = false;
       }
 
-      // Step B: Direct Groq Call if API key was provided
+      // Step B: Direct Groq Streaming Call if API key was provided
       if (!backendSuccess && savedKey) {
         const systemContent = dynamicContext
           ? `${PORTFOLIO_SYSTEM_PROMPT}\n\n=== LIVE PORTFOLIO CONTEXT ===\n${dynamicContext}`
@@ -870,20 +1079,44 @@ When asked, provide exact details and helpful links to his projects or resumes.`
           ...contextHistory
         ];
 
-        const groqResult = await callGroqWithFallback(savedKey, groqMessages);
+        removeTypingIndicator();
+        const streamBubble = createStreamingBotBubble();
+        const container = document.getElementById('chatbotMessages');
+
+        const groqResult = await callGroqWithFallback(savedKey, groqMessages, (partialText) => {
+          streamBubble.innerHTML = formatMarkdown(partialText || '...');
+          if (container) container.scrollTop = container.scrollHeight;
+        });
+
         if (groqResult.success) {
           replyText = groqResult.reply;
+          speechText = groqResult.speech;
+          streamBubble.innerHTML = formatMarkdown(replyText);
+          if (container) container.scrollTop = container.scrollHeight;
           backendSuccess = true;
+          alreadyStreamed = true;
+        } else {
+          streamBubble.closest('.chat-msg')?.remove();
         }
       }
 
       // Step C: Fallback to grounded portfolio response if no API connection available
       if (!backendSuccess || !replyText) {
         replyText = generateSmartFallbackReply(cleanQuery);
+        speechText = sanitizeForSpeech(replyText);
       }
 
       removeTypingIndicator();
-      appendBotMessage(formatMarkdown(replyText));
+
+      if (speechText) {
+        speakAvatarText(speechText);
+      }
+
+      if (!alreadyStreamed) {
+        const bubble = createStreamingBotBubble();
+        await streamMarkdownIntoBubble(bubble, replyText);
+      }
+
       conversationHistory.push({ role: 'assistant', content: replyText });
 
     } catch (e) {
@@ -1065,10 +1298,48 @@ When asked, provide exact details and helpful links to his projects or resumes.`
     // Close button
     closeBtn.addEventListener('click', () => {
       chatWin.classList.remove('active');
+      const stage = document.getElementById('chatbotAvatarStage');
+      if (stage) stage.classList.remove('is-open');
+      stopAvatarSpeechNow();
+      if (avatarController) avatarController.setAvatarVisible(false);
     });
+
+    // Stop Avatar Speech button
+    const avatarStopBtn = document.getElementById('chatbotAvatarStopBtn');
+    if (avatarStopBtn) {
+      avatarStopBtn.addEventListener('click', () => {
+        stopAvatarSpeechNow();
+      });
+    }
+
+    // Disable / Enable Avatar toggle button
+    const avatarToggleBtn = document.getElementById('chatbotAvatarToggleBtn');
+    const avatarViewportWrap = document.getElementById('chatbotAvatarViewportWrap');
+    if (avatarToggleBtn && avatarViewportWrap) {
+      avatarToggleBtn.addEventListener('click', () => {
+        avatarEnabled = !avatarEnabled;
+        if (!avatarEnabled) {
+          stopAvatarSpeechNow();
+          if (avatarController) avatarController.setAvatarVisible(false);
+          avatarViewportWrap.classList.add('is-disabled');
+          avatarToggleBtn.classList.add('is-off');
+          avatarToggleBtn.innerHTML = '<i class="bi bi-eye"></i><span>Enable Avatar</span>';
+        } else {
+          avatarViewportWrap.classList.remove('is-disabled');
+          avatarToggleBtn.classList.remove('is-off');
+          avatarToggleBtn.innerHTML = '<i class="bi bi-eye-slash"></i><span>Disable Avatar</span>';
+          ensureAvatarInitialized().then((ctrl) => {
+            if (ctrl && chatWin.classList.contains('active')) {
+              ctrl.setAvatarVisible(true);
+            }
+          });
+        }
+      });
+    }
 
     // Reset button
     resetBtn.addEventListener('click', () => {
+      stopAvatarSpeechNow();
       conversationHistory = [];
       const container = document.getElementById('chatbotMessages');
       container.innerHTML = '';

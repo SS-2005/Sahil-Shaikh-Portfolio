@@ -136,7 +136,44 @@ Your mission is to represent Sahil professionally, warmly, concisely, and accura
 2. Be direct, crisp, accurate, and knowledgeable.
 3. If asked about a project, provide its key technical features, stack, and mention its GitHub link, live demo (if any), or portfolio detail page.
 4. When relevant, invite the recruiter/visitor to contact Sahil or download his resume.
-5. Format your output with clean markdown (bullet points, bold text, links). Keep responses concise (under 150 words unless detailed explanation is specifically requested).`;
+5. Format your output with clean markdown (bullet points, bold text, links). Keep responses concise (under 150 words unless detailed explanation is specifically requested).
+
+=== DUAL OUTPUT FORMAT (MANDATORY) ===
+You MUST return TWO parts separated by the exact delimiter ===SPEECH=== on its own line:
+1. Before ===SPEECH===: Your normal rich markdown text response (with links, bullet points, and formatting) for the chat UI.
+2. After ===SPEECH===: A concise 1 to 3 sentence spoken version of the same answer for a 3D voice avatar.
+   - The spoken version MUST be plain conversational English only.
+   - NEVER include URLs, web links, file paths, email addresses, phone digits with symbols, markdown, asterisks, hashes, brackets, bullet characters, or emojis in the spoken version.
+   - Keep it natural, warm, and brief so it sounds great when read aloud.`;
+
+function sanitizeForSpeech(text) {
+  if (!text) return '';
+  return String(text)
+    .replace(/\[([^\]]+)\]\((?:[^)]+)\)/g, '$1') // [label](url) -> label
+    .replace(/https?:\/\/\S+/gi, '')             // remove raw URLs
+    .replace(/\b[\w.-]+\.(?:html|pdf|png|jpg|jpeg|mp4|webm|glb|js|css)\b/gi, '')
+    .replace(/[`*_~>#|•●▪︎◆★☆✓✔→←↔]/g, ' ')
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '') // strip emojis
+    .replace(/[(){}\[\]<>\\/=+@^$%]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function splitDualResponse(rawText) {
+  const raw = String(rawText || '').trim();
+  const marker = '===SPEECH===';
+  const idx = raw.indexOf(marker);
+  if (idx !== -1) {
+    const reply = raw.slice(0, idx).trim();
+    const speechRaw = raw.slice(idx + marker.length).trim();
+    const speech = sanitizeForSpeech(speechRaw) || sanitizeForSpeech(reply);
+    return { reply, speech };
+  }
+  return {
+    reply: raw,
+    speech: sanitizeForSpeech(raw)
+  };
+}
 
 let cachedServerPortfolioIndex = null;
 
@@ -402,12 +439,14 @@ exports.handler = async function (event, context) {
 
           if (groqResponse.ok) {
             const data = await groqResponse.json();
-            const reply = data.choices?.[0]?.message?.content || "I couldn't generate a response.";
+            const rawReply = data.choices?.[0]?.message?.content || "I couldn't generate a response.";
+            const { reply, speech } = splitDualResponse(rawReply);
             return {
               statusCode: 200,
               headers,
               body: JSON.stringify({
                 reply,
+                speech,
                 model: `${modelToTry} (Groq)`,
                 provider: 'groq'
               })
@@ -460,12 +499,14 @@ exports.handler = async function (event, context) {
 
       if (orResponse.ok) {
         const data = await orResponse.json();
-        const reply = data.choices?.[0]?.message?.content || "I couldn't generate a response.";
+        const rawReply = data.choices?.[0]?.message?.content || "I couldn't generate a response.";
+        const { reply, speech } = splitDualResponse(rawReply);
         return {
           statusCode: 200,
           headers,
           body: JSON.stringify({
             reply,
+            speech,
             model: 'Llama 3.2 3B (OpenRouter Free)',
             provider: 'openrouter'
           })
@@ -488,11 +529,12 @@ exports.handler = async function (event, context) {
 
       if (geminiResponse.ok) {
         const data = await geminiResponse.json();
-        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "I couldn't generate a response.";
+        const rawReply = data.candidates?.[0]?.content?.parts?.[0]?.text || "I couldn't generate a response.";
+        const { reply, speech } = splitDualResponse(rawReply);
         return {
           statusCode: 200,
           headers,
-          body: JSON.stringify({ reply, model: 'Gemini 2.0 Flash', provider: 'gemini' })
+          body: JSON.stringify({ reply, speech, model: 'Gemini 2.0 Flash', provider: 'gemini' })
         };
       }
     }
