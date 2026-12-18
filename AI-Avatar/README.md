@@ -1,75 +1,9 @@
 # 3D AI Avatar System :
 
-PipeLine with Real time and zero latency for AI Avatar.
-
----
-
-
-## To Run:
-
-Live Link : https://3d-ai-avatar.netlify.app/
-
-1. Run "start.bat"
-2. Open URL in Browswer: http://localhost:8000
-3. Type Text and click speak
-
----
-
-## 📁 AI-TALKING-AVATAR PROJECT STRUCTURE
-
-═══════════════════════════════════════════════════════════════
-```
-3D AI Avatar System/
-│ 
-│
-├── 📱 CORE APPLICATION FILES (Required)
-│   ├── index.html                Main app with UI 
-│   ├── avatar.js                 Animation engine 
-│   └── facecap.glb               3D model 
-│
-├── 📖 DOCUMENTATION
-│   └── README.md                 Main documentation 
-│
-├── 🚀 DEPLOYMENT TOOLS
-│   └── start.bat                 Windows startup script
-│
-└── 📊 PROJECT INFO
-    └── FILE_STRUCTURE.txt        
-```
----
-
-
-═══════════════════════════════════════════════════════════════
-
-QUICK START GUIDE
-
-═══════════════════════════════════════════════════════════════
-
-LOCAL TESTING :
-
-───────────────────────────────────────────────────────────────
-```
-  Windows:   Double-click start.bat
-  Manual:    python -m http.server 8000
-  
-  Then open: http://localhost:8000
-```
-
-
-
-═══════════════════════════════════════════════════════════════
-
 ## FILE PURPOSES
 
 ═══════════════════════════════════════════════════════════════
 ```
-index.html
-  • Beautiful UI with gradient backgrounds
-  • Text input and control buttons
-  • Responsive grid layout
-  • Status indicator
-  • Voice selection dropdown
-
 avatar.js
   • Three.js 3D rendering engine
   • Viseme-based lip sync system (40+ phonemes)
@@ -176,10 +110,8 @@ set __proto__:ƒ __proto__()
 ═══════════════════════════════════════════════════════════════
 
 ---
-## Sources :
 
-3D Face Model :https://github.com/mrdoob/three.js/blob/dev/examples/models/gltf/facecap.glb
+### Author:
 
----
+SS-2005
 
-Note : The deployed link is hosted on netlify so the platform can cause overhead that can majorly affect latency and can have cold start, its recommended to locally clone and run the project for the best experience.
